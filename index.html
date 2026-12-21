@@ -3047,7 +3047,7 @@ function bossHelpText(it) {
 }
 function renderSceneRound(it, items) {
   $("#bossQ").innerHTML = `<button class="sent-card parch hangul" data-bsay="0">${esc(it.hangul)}</button>` + audioToolbar();
-  const others = shuffle(items.filter(x => x.id !== it.id && x.sceneKey !== it.sceneKey)).slice(0, 2);
+  const others = shuffle(items.filter(x => x.id !== it.id && (!it.sceneKey || x.sceneKey !== it.sceneKey))).slice(0, 2);
   const opts = shuffle([it].concat(others));
   $("#bossA").innerHTML = `<div class="scene-opts">${opts.map((o, i) => `<button class="scene-opt parch" data-sid="${esc(o.id)}"><span class="k">${i + 1}</span>${renderSceneSVG(o.sceneKey, o)}</button>`).join("")}</div>`;
   $("#bossHelp").textContent = bossHelpText(it);

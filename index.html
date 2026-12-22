@@ -1243,7 +1243,7 @@ body.echo .npc-bubble,body.echo #bubble{filter:drop-shadow(0 0 8px rgba(60,199,2
         </div>
         <div class="panel hidden" id="classicPane">
           <div class="deck-head" id="deckHead"><div class="label">Pilih Lantai</div><button class="btn" id="btnRenameDeck">Ganti Nama</button><button class="btn btn-red" id="btnDeleteDeck">Hapus</button></div>
-          <form class="deck-head hidden" id="deckForm"><input id="deckName" maxlength="50" required autocomplete="off" aria-label="Nama baru"><button class="btn btn-teal">Simpan</button><button class="btn" type="button" id="btnRenameCancel">Batal</button></form>
+          <div class="deck-head hidden" id="deckForm"><input id="deckName" maxlength="50" autocomplete="off" aria-label="Nama baru"><button class="btn btn-teal" id="btnRenameSave">Simpan</button><button class="btn" id="btnRenameCancel">Batal</button></div>
           <div class="chips" id="floorChips"></div>
         </div>
         <div class="panel mode-panel">
@@ -4353,9 +4353,12 @@ function bind() {
     $("#deckName").select();
   };
   $("#btnRenameCancel").onclick = () => { SFX.click(); renderTitle(); };
-  $("#deckName").onkeydown = e => { if (e.key === "Escape") renderTitle(); };
-  $("#deckForm").onsubmit = e => {
-    e.preventDefault();
+  $("#deckName").onkeydown = e => {
+    if (e.key === "Escape") renderTitle();
+    else if (e.key === "Enter" && !e.isComposing) $("#btnRenameSave").click();
+  };
+  /* Bukan <form>: panel pratinjau ber-sandbox memblokir submit. */
+  $("#btnRenameSave").onclick = () => {
     const name = $("#deckName").value.trim();
     if (!name) { toast("Nama tidak boleh kosong."); return; }
     renameDeck(settings.selected, name);

@@ -1200,6 +1200,14 @@ body.echo .npc-bubble,body.echo #bubble{filter:drop-shadow(0 0 8px rgba(60,199,2
   body[data-state="DUNGEON"] .floor-tag,body[data-state="DIALOGUE_BOSS"] .floor-tag,body[data-state="BOSS_PHASE"] .floor-tag{display:none}
   .score{background:radial-gradient(circle at 13px 50%,#E8FFFF 0 2px,#3CC7D6 2.5px 5px,#145A63 5.5px 7px,#0b2e33 7.5px 8.5px,transparent 9px),var(--wood)}
 }
+/* Kelola deck custom */
+/* clip, bukan hidden: fokus ke input tidak boleh menggeser layar ke samping */
+@media (orientation:portrait){#scr-title{overflow:clip}}
+.deck-head{display:flex;align-items:center;gap:6px;min-height:36px;margin-bottom:6px}
+.deck-head .label{flex:1;margin:0}
+.deck-head .btn{padding:6px 10px;font-size:12px;white-space:nowrap}
+.deck-head .btn-red{background:linear-gradient(#D9604F,#A83426);border-color:#4a120b;color:#FFF3E4}
+#deckName{flex:1;min-width:0;padding:6px 9px;font-family:inherit;font-weight:700;font-size:16px;color:var(--ink);background:#FFF8EA;border:2px solid #3A2416;border-radius:8px}
 </style>
 </head>
 <body>
@@ -1234,7 +1242,8 @@ body.echo .npc-bubble,body.echo #bubble{filter:drop-shadow(0 0 8px rgba(60,199,2
           <div class="surv-info" id="survDayInfo"></div>
         </div>
         <div class="panel hidden" id="classicPane">
-          <div class="label">Pilih Lantai</div>
+          <div class="deck-head" id="deckHead"><div class="label">Pilih Lantai</div><button class="btn" id="btnRenameDeck">Ganti Nama</button><button class="btn btn-red" id="btnDeleteDeck">Hapus</button></div>
+          <form class="deck-head hidden" id="deckForm"><input id="deckName" maxlength="50" required autocomplete="off" aria-label="Nama baru"><button class="btn btn-teal">Simpan</button><button class="btn" type="button" id="btnRenameCancel">Batal</button></form>
           <div class="chips" id="floorChips"></div>
         </div>
         <div class="panel mode-panel">
@@ -2491,6 +2500,22 @@ let survival = Object.assign({ completedDays: [], dailyStreak: 0, lastPlayDate: 
 if (!Array.isArray(survival.completedDays)) survival.completedDays = [];
 if (!survival.packs || typeof survival.packs !== "object") survival.packs = {};
 function allPacks() { return VOCAB_PACKS.concat(customPacks); }
+/* Satu impor >5 kata = beberapa lantai dengan id custom_<stamp>_<n>; hapus/ganti nama berlaku untuk semuanya. */
+function deckGroup(id) {
+  const key = i => i.slice(0, i.lastIndexOf("_") + 1);
+  return customPacks.some(p => p.id === id) ? customPacks.filter(p => key(p.id) === key(id)) : [];
+}
+function deckName(group) { return group.length > 1 ? group[0].name.replace(/ \d+$/, "") : group[0].name; }
+function renameDeck(id, name) {
+  const g = deckGroup(id);
+  g.forEach((p, i) => { p.name = g.length > 1 ? `${name} ${i + 1}` : name; });
+  save(LS_CUSTOM, customPacks);
+}
+function deleteDeck(id) {
+  const g = deckGroup(id);
+  customPacks = customPacks.filter(p => !g.includes(p));
+  save(LS_CUSTOM, customPacks);
+}
 
 /* ---------- Audio: SFX ---------- */
 let actx = null, master = null, noiseBuf = null;
@@ -2709,6 +2734,10 @@ function renderTitle() {
   $("#floorChips").innerHTML = packs.map(p =>
     `<button class="chip${p.id === settings.selected ? " sel" : ""}" data-pack="${esc(p.id)}"><b>${p.floor ? "Lantai " + p.floor : "Custom"}${cleared[p.id] ? ' <span class="done">✓</span>' : ""}</b><small>${esc(p.name)}</small></button>`
   ).join("");
+  const own = deckGroup(settings.selected).length > 0;
+  $("#deckForm").classList.add("hidden"); $("#deckHead").classList.remove("hidden");
+  $("#btnRenameDeck").classList.toggle("hidden", !own); $("#btnDeleteDeck").classList.toggle("hidden", !own);
+  $("#btnDeleteDeck").dataset.confirm = ""; $("#btnDeleteDeck").textContent = "Hapus";
   $$("#modeSeg button").forEach(b => b.classList.toggle("sel", b.dataset.mode === settings.mode));
   $("#modeNote").textContent = settings.mode === "santai" ? "Monster berhenti dan menunggu jawabanmu. Tanpa tekanan waktu." : "Monster terus maju, makin cepat tiap wave. Tabrakan = -1 hati.";
   $("#btnReview").disabled = classicEntries().length < 5;
@@ -4317,6 +4346,33 @@ function bind() {
   $("#btnPause").onclick = () => { SFX.click(); setPaused(!G.paused); };
   $("#vnClose").onclick = () => { sessionNoticeClosed = true; hideVoiceNotice(); };
 
+  $("#btnRenameDeck").onclick = () => {
+    SFX.click();
+    $("#deckHead").classList.add("hidden"); $("#deckForm").classList.remove("hidden");
+    $("#deckName").value = deckName(deckGroup(settings.selected));
+    $("#deckName").select();
+  };
+  $("#btnRenameCancel").onclick = () => { SFX.click(); renderTitle(); };
+  $("#deckName").onkeydown = e => { if (e.key === "Escape") renderTitle(); };
+  $("#deckForm").onsubmit = e => {
+    e.preventDefault();
+    const name = $("#deckName").value.trim();
+    if (!name) { toast("Nama tidak boleh kosong."); return; }
+    renameDeck(settings.selected, name);
+    SFX.chime(); renderTitle(); toast("Nama diganti.");
+  };
+  $("#btnDeleteDeck").onclick = e => {
+    SFX.click();
+    const b = e.currentTarget, g = deckGroup(settings.selected);
+    clearTimeout(b._t);
+    if (b.dataset.confirm !== "1") {
+      b.dataset.confirm = "1"; b.textContent = g.length > 1 ? `Yakin? Hapus ${g.length} lantai` : "Yakin? Tap lagi";
+      b._t = setTimeout(() => { b.dataset.confirm = ""; b.textContent = "Hapus"; }, 3000);
+      return;
+    }
+    const name = deckName(g);
+    deleteDeck(settings.selected); renderTitle(); toast(`"${name}" dihapus.`);
+  };
   $("#floorChips").onclick = e => {
     const c = e.target.closest(".chip"); if (!c) return;
     SFX.click(); settings.selected = c.dataset.pack; save(LS_SET, settings); renderTitle();
@@ -4474,7 +4530,7 @@ function bind() {
     if ((e.key === "f" || e.key === "F") && !(e.target && /TEXTAREA|INPUT/.test(e.target.tagName))) FS.toggle();
   });
   document.addEventListener("keydown", e => {
-    if (e.target && e.target.tagName === "TEXTAREA") return;
+    if (e.target && /TEXTAREA|INPUT/.test(e.target.tagName)) return;
     const k = e.key;
     if (k === "Escape" || k === "p" || k === "P") {
       if (!$("#modalBook").classList.contains("hidden")) { closeModal("modalBook"); return; }

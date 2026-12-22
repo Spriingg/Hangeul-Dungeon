@@ -1,0 +1,56 @@
+{
+  "type": "lyric",
+  "title": "[Judul Lagu - Artis]",
+  "items": [
+    {
+      "id": "bday_1",
+      "hangul": "불어",
+      "roman": "bureo",
+      "meaning_id": "tiup (불다, 반말 / sopan: 초를 불어요)",
+      "lyricLine": "초를 ___",
+      "lyricFull": "초를 불어",
+      "contextHint": "Momen ulang tahun: lilin di atas kue di-___.",
+      "emoji": "🎂"
+    },
+    {
+      "id": "bday_2",
+      "hangul": "감고",
+      "roman": "gamgo",
+      "meaning_id": "pejamkan (mata) lalu… (감다 / sopan: 눈을 감아요)",
+      "lyricLine": "눈 ___",
+      "lyricFull": "눈 감고",
+      "contextHint": "Sebelum membuat permohonan, mata di-___ dulu.",
+      "emoji": "😌"
+    },
+    {
+      "id": "bday_3",
+      "hangul": "새로워",
+      "roman": "saerowo",
+      "meaning_id": "terasa baru (새롭다, 반말 / sopan: 새로워요)",
+      "lyricLine": "모든 게 ___ 보여",
+      "lyricFull": "모든 게 새로워 보여",
+      "contextHint": "Sejak bertemu dia, semuanya terlihat ___.",
+      "emoji": "✨"
+    },
+    {
+      "id": "bday_4",
+      "hangul": "소원",
+      "roman": "sowon",
+      "meaning_id": "permohonan / harapan (소원을 빌어요 = membuat permohonan)",
+      "lyricLine": "널 위한 긴 ___을 빌게",
+      "lyricFull": "널 위한 긴 소원을 빌게",
+      "contextHint": "Untukmu, aku memanjatkan ___ yang panjang.",
+      "emoji": "🌠"
+    },
+    {
+      "id": "bday_5",
+      "hangul": "기억해",
+      "roman": "gieokae",
+      "meaning_id": "ingatlah (기억하다, 반말 / sopan: 기억해요, 기억하세요)",
+      "lyricLine": "___ 너는",
+      "lyricFull": "기억해 너는",
+      "contextHint": "___ ya: kamu adalah bagian dari diriku.",
+      "emoji": "🧠"
+    }
+  ]
+}

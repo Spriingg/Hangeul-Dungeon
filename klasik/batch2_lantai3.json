@@ -1,0 +1,99 @@
+{
+  "name": "Kata Sifat 3: Cuaca & Suasana",
+  "words": [
+    {
+      "id": "cl_a3_1",
+      "hangul": "더워요",
+      "roman": "deowoyo",
+      "meaning_id": "panas, untuk cuaca (덥다)",
+      "symbol": "☀️",
+      "example_ko": "여름은 더워요"
+    },
+    {
+      "id": "cl_a3_2",
+      "hangul": "추워요",
+      "roman": "chuwoyo",
+      "meaning_id": "dingin, untuk cuaca (춥다)",
+      "symbol": "🥶",
+      "example_ko": "겨울은 추워요"
+    },
+    {
+      "id": "cl_a3_3",
+      "hangul": "따뜻해요",
+      "roman": "ttatteutaeyo",
+      "meaning_id": "hangat (따뜻하다)",
+      "symbol": "🌤️",
+      "example_ko": "방이 따뜻해요"
+    },
+    {
+      "id": "cl_a3_4",
+      "hangul": "조용해요",
+      "roman": "joyonghaeyo",
+      "meaning_id": "tenang / sepi (조용하다)",
+      "symbol": "🤫",
+      "example_ko": "여기 조용해요"
+    },
+    {
+      "id": "cl_a3_5",
+      "hangul": "시끄러워요",
+      "roman": "sikkeureowoyo",
+      "meaning_id": "berisik (시끄럽다)",
+      "symbol": "📢",
+      "example_ko": "너무 시끄러워요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_a3_b1",
+      "hangul": "오늘 날씨가 더워요",
+      "roman": "oneul nalssiga deowoyo",
+      "meaning_id": "Cuaca hari ini panas.",
+      "words": [
+        "오늘",
+        "날씨가",
+        "더워요"
+      ]
+    },
+    {
+      "id": "cl_a3_b2",
+      "hangul": "밖이 추워요",
+      "roman": "bakki chuwoyo",
+      "meaning_id": "Di luar dingin.",
+      "words": [
+        "밖이",
+        "추워요"
+      ]
+    },
+    {
+      "id": "cl_a3_b3",
+      "hangul": "방이 따뜻해요",
+      "roman": "bangi ttatteutaeyo",
+      "meaning_id": "Kamarnya hangat.",
+      "words": [
+        "방이",
+        "따뜻해요"
+      ]
+    },
+    {
+      "id": "cl_a3_b4",
+      "hangul": "도서관이 조용해요",
+      "roman": "doseogwani joyonghaeyo",
+      "meaning_id": "Perpustakaannya tenang.",
+      "words": [
+        "도서관이",
+        "조용해요"
+      ]
+    },
+    {
+      "id": "cl_a3_b5",
+      "hangul": "교실이 안 시끄러워요",
+      "roman": "gyosiri an sikkeureowoyo",
+      "meaning_id": "Kelasnya tidak berisik.",
+      "words": [
+        "교실이",
+        "안",
+        "시끄러워요"
+      ]
+    }
+  ]
+}

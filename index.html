@@ -1053,6 +1053,153 @@ body.no-fs #btnFull{display:none}
   .bubble .b-tap{font-size:9.5px;line-height:1.4;padding-bottom:1px;white-space:nowrap;overflow:visible;max-width:none;flex:0 0 auto}
   .bubble .b-peek{font-size:10px;padding:2px 6px}
 }
+/* ===== Round 6: Koin, Toko, Mana/Fever, Skill, Stempel ===== */
+#hudCenter .vit{display:flex;flex-direction:column;align-items:center;gap:2px}
+#manaBar{display:none;gap:2px;height:14px}
+body[data-state="DUNGEON"] #manaBar,body[data-state="DIALOGUE_BOSS"] #manaBar{display:flex}
+#manaBar .cr{width:11px;height:14px;display:block;overflow:visible}
+#manaBar .cr-b{fill:#2A1E2E;stroke:#120A0C;stroke-width:1.6;stroke-linejoin:round;transition:fill .25s}
+#manaBar .cr-f{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1}
+#manaBar .cr.on .cr-b{fill:#3CC7D6;filter:drop-shadow(0 0 3px rgba(60,199,214,.8))}
+#manaBar .cr.on .cr-f{stroke:rgba(230,255,255,.75)}
+#manaBar .cr.fever .cr-b{fill:#F4C542;filter:drop-shadow(0 0 4px rgba(255,200,80,.95))}
+#manaBar .cr.fever .cr-f{stroke:#FFF6D0}
+body.fever #manaBar .cr{animation:crPulse .8s ease-in-out infinite alternate}
+@keyframes crPulse{to{transform:translateY(-1px) scale(1.12)}}
+#feverBadge{display:none;padding:3px 9px;border-radius:8px;font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:1px;color:#3A1D06;background:linear-gradient(#FFE38A,#F4A236);border:2px solid var(--edge);box-shadow:0 0 12px rgba(255,190,60,.8),0 2px 0 #0e0805;white-space:nowrap;animation:fevB .6s ease-in-out infinite alternate}
+body.fever[data-state="DUNGEON"] #feverBadge,body.fever[data-state="DIALOGUE_BOSS"] #feverBadge{display:inline-block}
+@keyframes fevB{to{transform:scale(1.07);box-shadow:0 0 20px rgba(255,200,80,1),0 2px 0 #0e0805}}
+#coinBadge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;border-radius:9px;background:var(--wood);border:2px solid var(--edge);box-shadow:var(--wood-bevel),inset 0 0 0 2px rgba(200,150,72,.35),0 3px 0 #0e0805;font-family:var(--display);font-weight:900;font-size:15px;color:#FBE9C8;text-shadow:0 1px 0 #000;font-variant-numeric:tabular-nums;cursor:default}
+body[data-state="TITLE"] #coinBadge{cursor:pointer}
+#coinBadge svg{width:20px;height:20px;display:block}
+#coinBadge.pop{animation:coinPop .38s var(--ease)}
+body:not([data-state="TITLE"]):not([data-state="DUNGEON"]):not([data-state="DIALOGUE_BOSS"]):not([data-state="BOSS_PHASE"]):not([data-state="FLOOR_CLEAR"]) #coinBadge{display:none}
+body:not([data-state="TITLE"]) .hud-title{display:none}
+#btnShop svg{width:19px;height:19px}
+/* fever + echo glow on the stage edge */
+body.fever .arena,body.fever .boss-stage.tavern{animation:feverGlow 1.1s ease-in-out infinite alternate}
+@keyframes feverGlow{
+  from{box-shadow:0 0 0 3px var(--walnut2),0 0 0 5px rgba(255,200,80,.9),0 0 0 8px var(--edge),0 0 22px 6px rgba(255,170,40,.55),inset 0 0 50px rgba(255,170,40,.35)}
+  to{box-shadow:0 0 0 3px var(--walnut2),0 0 0 5px rgba(255,226,120,1),0 0 0 8px var(--edge),0 0 34px 12px rgba(255,190,60,.75),inset 0 0 70px rgba(255,190,60,.5)}}
+body.echo .arena,body.echo .boss-stage.tavern{box-shadow:0 0 0 3px var(--walnut2),0 0 0 5px rgba(60,199,214,.95),0 0 0 8px var(--edge),0 0 26px 8px rgba(60,199,214,.55),inset 0 0 60px rgba(60,199,214,.35)!important}
+body.echo .npc-bubble,body.echo #bubble{filter:drop-shadow(0 0 8px rgba(60,199,214,.9))}
+.ftext.coin{color:#FFE38A;font-size:17px}
+.ftext.fever-t{color:#FFD24A;font-size:34px;text-shadow:0 3px 0 #000,0 0 16px rgba(255,170,40,.9)}
+/* skill tray */
+.skill-tray{display:flex;gap:6px;align-items:center}
+.skill{position:relative;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 8px 0 5px;border-radius:8px;background:var(--wood);border:2px solid var(--edge);box-shadow:var(--wood-bevel),0 2px 0 #0e0805;color:#F3DDB2;font-family:var(--body,inherit);font-weight:800;font-size:11.5px;letter-spacing:0;white-space:nowrap;cursor:pointer}
+.skill svg{width:18px;height:18px;display:block}
+.skill .sk-c{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#145A63;color:#DFFBFF;font-size:10px;border:1px solid #0b2e33}
+.skill.free .sk-c{background:#F4A236;color:#3A1D06}
+.skill kbd{font:800 9.5px/1 var(--body,inherit);padding:2px 4px;border-radius:4px;background:rgba(0,0,0,.4);color:#E9D3A8}
+.skill:disabled{opacity:.42;cursor:default;filter:saturate(.4)}
+.skill:not(:disabled):active{transform:translateY(2px);box-shadow:none}
+.wave-bar .skill-tray{margin:0 8px}
+#scr-dialogue .boss-head .skill-tray{margin-left:auto}
+@media (pointer:coarse){.skill kbd{display:none}}
+.hslot.ff,.dopt.ff{opacity:.22!important;filter:grayscale(1) blur(.4px);pointer-events:none;transform:scale(.94);transition:opacity .35s,transform .35s}
+#bubble .b-hint{margin-top:4px;padding:2px 8px;border-radius:6px;background:rgba(60,199,214,.18);border:1px dashed #2593A1;color:#0E4A52;font-weight:800;font-size:.8em;text-align:center}
+/* decor */
+.decor-layer{position:absolute;inset:0;pointer-events:none;z-index:1}
+.decor{position:absolute;aspect-ratio:1}
+.decor svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.decor-window{left:60.5%;top:31%;height:30%;z-index:0}
+.decor-lantern{left:23.5%;top:0;height:27%}
+.decor-flower{right:.4%;bottom:33%;height:19%;z-index:6}
+.decor-cat{left:.4%;bottom:1%;height:21%;z-index:7}
+.boss-stage.tavern .decor-layer .decor-flower,.boss-stage.tavern .decor-layer .decor-cat{z-index:6}
+.boss-stage.tavern > .decor-layer{z-index:auto}
+.decor-books{order:-1}
+.tavern-shelf .decor-books svg{width:2.6em;height:2.6em}
+.lan-glow{animation:lanGlow 2.4s ease-in-out infinite alternate;transform-origin:32px 33px}
+.lan-flame{animation:lanFl .5s ease-in-out infinite alternate;transform-origin:32px 38px}
+@keyframes lanGlow{from{opacity:.18;transform:scale(.9)}to{opacity:.38;transform:scale(1.06)}}
+@keyframes lanFl{to{transform:scaleY(.86) scaleX(1.06)}}
+.cat-breathe{animation:catBr 3.4s ease-in-out infinite;transform-origin:32px 57px}
+@keyframes catBr{50%{transform:scaleY(1.06) scaleX(1.015)}}
+.cat-z{animation:catZ 3.4s ease-in-out infinite}
+@keyframes catZ{0%,100%{opacity:0;transform:translateY(4px)}50%{opacity:.9;transform:translateY(-2px)}}
+.win-stars{animation:twk 2.8s ease-in-out infinite alternate}
+@keyframes twk{to{opacity:.45}}
+.camp-cat{position:absolute;right:-48%;bottom:2%;width:52%;aspect-ratio:1;pointer-events:none}
+.camp-cat svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.title-camp .camp-cat{right:auto;left:78%}
+@media (max-width:640px){
+  .decor-window{left:2%;top:2%;height:24%}
+  .decor-lantern{left:auto;right:1%;top:0;height:24%}
+  body.has-lantern .boss-stage.tavern .torch-a2{display:none}
+  .decor-cat{left:39%;bottom:1%;height:17%}
+  .decor-flower{height:15%}
+  #coinBadge{font-size:12.5px;padding:2px 7px 2px 4px}
+  #coinBadge svg{width:16px;height:16px}
+  #btnShop.icon-btn.wide{width:auto;padding:0 8px}
+  #btnShop .lbl{display:inline}
+  #feverBadge{font-size:10px;padding:2px 6px}
+  .skill{height:28px;padding:0 6px 0 4px;font-size:10.5px}
+  .skill .sk-l{display:none}
+  #manaBar .cr{width:9px;height:12px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .decor-window{display:none}
+  .decor-lantern{left:1%;right:auto;top:0;height:24%}
+  .decor-cat{left:0;right:auto;bottom:0;height:13%}
+  .skill{height:26px;font-size:10px}
+  .skill .sk-l{display:none}
+}
+/* stamps */
+#stampToast{position:fixed;top:calc(64px + env(safe-area-inset-top));right:14px;z-index:95;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:12px;background:var(--studs),var(--wood);border:2px solid var(--edge);box-shadow:var(--wood-bevel),0 0 0 2px var(--brass2),0 10px 20px rgba(0,0,0,.5);color:#FBE9C8;opacity:0;transform:translateX(30px);pointer-events:none;transition:opacity .3s,transform .35s var(--ease)}
+#stampToast.show{opacity:1;transform:none}
+#stampToast .st-seal{width:46px;height:46px}
+#stampToast.show .st-seal{animation:stampIn .5s var(--ease)}
+#stampToast .st-seal svg{width:100%;height:100%;display:block}
+#stampToast small{display:block;font-size:10.5px;font-weight:800;color:var(--brass-hi);letter-spacing:.6px;text-transform:uppercase}
+#stampToast b{font-family:var(--display);font-size:15px}
+@keyframes stampIn{0%{transform:scale(2.2) rotate(-18deg);opacity:0}60%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:none}}
+#modalBook.tab-stamp .modal-foot{display:none}
+.stamp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.stamp-card{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px}
+.stamp-card:not(.got){opacity:.75}
+.stamp-card .sc-seal{width:56px;height:56px;flex:0 0 auto}
+.stamp-card .sc-seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.stamp-card.got .sc-seal svg{transform:rotate(-8deg)}
+.stamp-card b{display:block;font-family:var(--display);font-size:14px}
+.stamp-card small{display:block;font-size:11.5px;line-height:1.35;opacity:.85}
+/* shop */
+#modalShop .modal-box{max-width:760px}
+#modalShop .modal-head .shop-coins{margin-left:auto;margin-right:8px;display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 6px;border-radius:9px;background:var(--wood);border:2px solid var(--edge);color:#FBE9C8;font-family:var(--display);font-weight:900}
+#modalShop .shop-coins svg{width:20px;height:20px}
+#modalShop .modal-head h3{margin-right:0}
+.shop-preview{display:flex;align-items:center;gap:12px;padding:6px 10px;margin-bottom:8px;border-radius:10px;background:linear-gradient(#3a2418,#24160e);border:2px solid var(--edge);box-shadow:inset 0 0 24px rgba(244,162,54,.25)}
+.shop-preview .sp-knight{width:76px;height:76px;flex:0 0 auto}
+.shop-preview .sp-knight svg{width:100%;height:100%}
+.shop-preview .sp-decor{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end}
+.shop-preview .sp-decor span{width:40px;height:40px}
+.shop-preview .sp-decor svg{width:100%;height:100%}
+.shop-preview em{color:#C9B08A;font-size:12px}
+#shopGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start}
+#shopGrid .shop-sec{grid-column:1/-1;font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:1px;color:var(--brass2);margin-top:4px}
+.shop-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:10px;text-align:center}
+.shop-card.on{box-shadow:0 0 0 3px #3CC7D6,0 4px 0 rgba(0,0,0,.4)}
+.shop-card .sc-art{width:min(84px,100%);aspect-ratio:1}
+.shop-card .sc-art svg{width:100%;height:100%;display:block}
+.shop-card .sc-name{display:flex;align-items:center;gap:5px}
+.shop-card .hangul{font-family:"Noto Sans KR",sans-serif;font-weight:900;font-size:20px}
+.shop-card .mini-btn{width:28px;height:28px}
+.shop-card .mini-btn svg{width:14px;height:14px}
+.shop-card .sc-q{font-weight:900;font-size:14px}
+.shop-card .sc-mean{font-size:11px;line-height:1.3;min-height:1.3em;opacity:.85}
+.shop-card .sc-act{min-height:32px;padding:4px 12px;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.shop-card .sc-act svg{width:18px;height:18px}
+.shop-card .sc-act.poor{filter:saturate(.35) brightness(.85)}
+@media (max-width:640px){#shopGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-card .sc-art{width:64px}}
+@media (orientation:landscape) and (max-height:520px){#shopGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.shop-card .sc-art{width:52px}.shop-preview{display:none}}
+@media (prefers-reduced-motion:reduce){body.fever .arena,body.fever .boss-stage.tavern,#feverBadge,.cat-breathe,.cat-z,.lan-glow,.lan-flame,body.fever #manaBar .cr{animation:none}}
+/* score uses a teal rune gem so it is not mistaken for coins */
+.score{background:radial-gradient(circle at 15px 50%,#E8FFFF 0 2px,#3CC7D6 2.5px 6px,#145A63 6.5px 8.5px,#0b2e33 9px 10px,transparent 10.5px),var(--wood)}
+@media (max-width:640px){
+  body[data-state="DUNGEON"] .floor-tag,body[data-state="DIALOGUE_BOSS"] .floor-tag,body[data-state="BOSS_PHASE"] .floor-tag{display:none}
+  .score{background:radial-gradient(circle at 13px 50%,#E8FFFF 0 2px,#3CC7D6 2.5px 5px,#145A63 5.5px 7px,#0b2e33 7.5px 8.5px,transparent 9px),var(--wood)}
+}
 </style>
 </head>
 <body>
@@ -1060,11 +1207,12 @@ body.no-fs #btnFull{display:none}
   <div id="ambient" class="embers" aria-hidden="true"></div>
   <header id="hud">
     <div id="hudLeft"><span class="floor-tag" id="floorLabel">던전 한글</span></div>
-    <div id="hudCenter"><div id="hearts"></div><div class="score hidden" id="scoreBox">0</div></div>
+    <div id="hudCenter"><div class="vit"><div id="hearts"></div><div id="manaBar" aria-label="Kristal rune"></div></div><span id="feverBadge">FEVER x2</span><div class="score hidden" id="scoreBox">0</div><div id="coinBadge" title="Koin Tavern"></div></div>
     <div id="hudRight">
       <button class="icon-btn wide hud-dlg" id="visToggle" title="Visual Opsi: stiker gambar di kartu jawaban" aria-label="Visual Opsi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl">Visual Opsi</span></button>
       <button class="icon-btn wide hud-dlg" id="earToggle" title="Mode Kuping: sembunyikan teks NPC" aria-label="Mode Kuping"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg><span class="lbl">Mode Kuping</span></button>
       <span class="hud-sep hud-dlg"></span>
+      <button class="icon-btn wide hud-title" id="btnShop" title="Toko Tavern" aria-label="Toko Tavern"></button>
       <button class="icon-btn" id="btnFull" title="Layar penuh (F)" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="icon-btn" id="btnPause" title="Pause (P)" aria-label="Pause"></button>
       <button class="icon-btn" id="btnMute" title="Mute SFX (M)" aria-label="Mute SFX"></button>
@@ -1156,7 +1304,7 @@ body.no-fs #btnFull{display:none}
     </section>
 
     <section class="screen" id="scr-dungeon">
-      <div class="wave-bar"><span id="waveLabel"></span><span id="waveCount"></span></div>
+      <div class="wave-bar"><span id="waveLabel"></span><div class="skill-tray"><button class="skill" data-skill="ff" title="50/50: buang opsi salah (Q) · 2 kristal" aria-label="Skill 50/50"></button><button class="skill" data-skill="echo" title="Echo Pelan: putar ulang 0.55x + petunjuk (E) · 1 kristal" aria-label="Skill Echo Pelan"></button></div><span id="waveCount"></span></div>
       <div class="arena" id="arena">
         <div class="torch torch-a1"></div><div class="torch torch-a2"></div>
         <div class="pillars" id="pillars"></div>
@@ -1185,10 +1333,11 @@ body.no-fs #btnFull{display:none}
     </section>
 
     <section class="screen" id="scr-dialogue">
-      <div class="boss-head"><span class="bname dlg-title" id="dlgTitle"></span><div class="dots" id="dlgDots"></div></div>
+      <div class="boss-head"><span class="bname dlg-title" id="dlgTitle"></span><div class="dots" id="dlgDots"></div><div class="skill-tray"><button class="skill" data-skill="ff" title="50/50: buang opsi salah (Q) · 2 kristal" aria-label="Skill 50/50"></button><button class="skill" data-skill="echo" title="Echo Pelan: putar ulang 0.55x + petunjuk (E) · 1 kristal" aria-label="Skill Echo Pelan"></button></div></div>
       <div class="boss-stage tavern">
         <div class="torch torch-a1"></div><div class="torch torch-a2"></div>
         <div class="floor"><div class="floor-grid"></div><div class="floor-light"></div></div>
+        <div class="decor-layer" id="tavernDecor"></div>
         <div class="tavern-shelf" id="tavernShelf"></div>
         <div class="dust"></div>
         <div class="ci-door" id="dlgDoor"></div>
@@ -1233,14 +1382,23 @@ body.no-fs #btnFull{display:none}
   <div id="vignette"></div>
   <div id="fx"></div>
   <div id="toast"></div>
+  <div id="stampToast" role="status" aria-live="polite"></div>
 
   <div class="modal hidden" id="modalBook">
     <div class="modal-box">
       <div class="modal-head"><div class="ico" id="bookIco"></div><h3>Buku Memori</h3><button class="icon-btn" data-close="modalBook" aria-label="Tutup">✕</button></div>
-      <div class="seg book-tabs" id="bookTabs"><button data-tab="vocab" class="sel">Kosakata</button><button data-tab="sent">Frasa/Kalimat</button></div>
+      <div class="seg book-tabs" id="bookTabs"><button data-tab="vocab" class="sel">Kosakata</button><button data-tab="sent">Frasa/Kalimat</button><button data-tab="stamp">Stempel</button></div>
       <div class="book-sum" id="bookSum"></div>
       <div class="modal-body" id="bookList"></div>
       <div class="modal-foot"><button class="btn btn-ghost" id="btnResetProg">Hapus Progres</button><button class="btn btn-teal" id="bookReview">Mulai Lantai Review</button></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="modalShop">
+    <div class="modal-box">
+      <div class="modal-head"><div class="ico" id="shopIco"></div><h3>Toko Tavern</h3><span class="shop-coins" id="shopCoins"></span><button class="icon-btn" data-close="modalShop" aria-label="Tutup">✕</button></div>
+      <div class="shop-preview" id="shopPreview"></div>
+      <div class="modal-body" id="shopGrid"></div>
     </div>
   </div>
 
@@ -1570,13 +1728,13 @@ Object.keys(HINT).forEach(k => { ART[k] = () => `<g transform="scale(2)" stroke-
 const CROWN = '<g class="crown">' + '<path d="M40 24V6l10 10 14-14 14 14 10-10v18z" fill="#F4C542" stroke-width="4"/><path d="M70 6l8 8 10-8v18H70z" fill="#C9961A" stroke="none"/><path d="M40 24h48" fill="none" stroke-width="4"/><circle cx="64" cy="15" r="4" fill="#E63946" stroke-width="2.5"/></g>';
 const CHAR = {
   knight: () => E(62, 123, 32, 4, "#000", ' opacity=".35" stroke="none"') +
-    '<g class="cape">' + cel("M50 60c-20 14-32 36-34 62 16 4 32 2 40-2l4-56z", "#6A2C70", '<path d="M16 60h20v66H16z" fill="#4A1D50"/><path d="M46 72c-6 14-10 30-10 46" stroke="#8E4596" stroke-width="4" fill="none"/>') + "</g>" +
+    '<g class="cape">' + knightCapeSvg() + "</g>" +
     cel("M48 100h12v16H48z", "#5D6372", "") + cel("M68 100h12v16H68z", "#5D6372", "") +
     cel("M44 112h18v7a3 3 0 0 1-3 3H47a3 3 0 0 1-3-3z", "#5A3A22", "") + cel("M66 112h18v7a3 3 0 0 1-3 3H69a3 3 0 0 1-3-3z", "#5A3A22", "") +
     cel("M42 70h44v28a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z", "#9AA3B5", E(82, 102, 18, 22, "#6F788A") + '<path d="M47 76v18" stroke="#D5DBE6" stroke-width="4" fill="none" stroke-linecap="round"/>') +
     cel("M54 70h20v38l-10 6-10-6z", "#3A6EA5", '<path d="M66 66h12v52H66z" fill="#2B5482"/>') +
     cel("M64 80l6 6-6 6-6-6z", "#4CC9F0", "") +
-    '<g class="plume">' + cel("M66 18c4-13 24-15 32-4-11 0-17 4-21 13z", "#E63946", E(92, 22, 10, 8, "#B3202F")) + "</g>" +
+    (isOn("hat") ? "" : '<g class="plume">' + cel("M66 18c4-13 24-15 32-4-11 0-17 4-21 13z", "#E63946", E(92, 22, 10, 8, "#B3202F")) + "</g>") +
     cel("M28 52c0-24 16-38 36-38s36 14 36 38v8c0 9-7 13-15 13H43c-8 0-15-4-15-13z", "#C4CCD9",
       E(94, 68, 30, 26, "#8E98AA") + E(44, 32, 12, 7, "#F2F5FA", ' transform="rotate(-30 44 32)"')) +
     cel("M42 44h46a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H42a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4z", OUT, "") +
@@ -1586,7 +1744,7 @@ const CHAR = {
     '<g class="staff">' + line2("M96 112L106 38", "#8A5A2E", 5) + C(97, 86, 7, "#9AA3B5") +
     '<circle class="orb-glow" cx="107" cy="30" r="17" fill="#4CC9F0" opacity=".35" stroke="none"/>' +
     cel(circ(107, 30, 10), "#4CC9F0", C(111, 34, 8, "#2A9CC8") + C(104, 26, 3, "#E6FAFF")) +
-    '<path d="M99 41l8-4 8 4" fill="none" stroke-width="3"/></g>',
+    '<path d="M99 41l8-4 8 4" fill="none" stroke-width="3"/></g>' + knightCosmetics(),
 
   campfire: () => E(64, 116, 50, 8, "#000", ' opacity=".35" stroke="none"') +
     [16, 34, 54, 74, 94, 112].map((x, i) => cel(`M${x - 11} 112a11 8 0 1 0 22 0a11 8 0 1 0 -22 0z`, i % 2 ? "#6E6776" : "#7E7786", E(x + 5, 116, 9, 6, "#56505E"))).join("") +
@@ -2382,7 +2540,7 @@ function noise(dur, o) {
 }
 const SFX = {
   click() { tone(660, 0.06, { type: "square", vol: 0.06 }); tone(990, 0.05, { type: "square", vol: 0.04, when: 0.03 }); },
-  chime() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.55, { type: "triangle", vol: 0.16, when: i * 0.07 })); },
+  chime() { const pm = typeof G !== "undefined" && G.fever > 0 ? 1.122 : 1; [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f * pm, 0.55, { type: "triangle", vol: 0.16, when: i * 0.07 })); },
   bag() { tone(260, 0.14, { type: "triangle", vol: 0.25, slideTo: 620 }); noise(0.09, { vol: 0.12, freq: 2600, when: 0.04 }); tone(880, 0.2, { type: "sine", vol: 0.12, when: 0.12 }); tone(1320, 0.25, { type: "sine", vol: 0.08, when: 0.18 }); },
   soft() { tone(330, 0.2, { type: "sine", vol: 0.16, slideTo: 290 }); tone(277, 0.28, { type: "sine", vol: 0.12, when: 0.13, slideTo: 247 }); },
   zap() { tone(1400, 0.28, { type: "sawtooth", vol: 0.08, slideTo: 220 }); tone(2000, 0.22, { type: "sine", vol: 0.08, slideTo: 500 }); noise(0.12, { vol: 0.08, freq: 4000, ftype: "highpass" }); },
@@ -2396,6 +2554,10 @@ const SFX = {
   },
   roar() { tone(110, 0.9, { type: "sawtooth", vol: 0.16, slideTo: 55 }); tone(165, 0.8, { type: "square", vol: 0.07, slideTo: 70, when: 0.05 }); noise(0.9, { vol: 0.25, freq: 420 }); },
   beam() { tone(300, 0.5, { type: "sawtooth", vol: 0.09, slideTo: 1600 }); tone(600, 0.5, { type: "sine", vol: 0.11, slideTo: 2400 }); noise(0.4, { vol: 0.12, freq: 5000, ftype: "highpass" }); },
+  coin() { [1318.5, 1568, 2093].forEach((f, i) => { tone(f, 0.16, { type: "square", vol: 0.05, when: i * 0.06 }); tone(f * 1.5, 0.22, { type: "sine", vol: 0.06, when: i * 0.06 + 0.02 }); }); noise(0.08, { vol: 0.06, freq: 6000, ftype: "highpass", when: 0.02 }); },
+  crystal() { tone(1760, 0.35, { type: "sine", vol: 0.1, slideTo: 2637 }); tone(2637, 0.4, { type: "triangle", vol: 0.06, when: 0.05 }); tone(3520, 0.3, { type: "sine", vol: 0.04, when: 0.1 }); },
+  fever() { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => { tone(f, 0.18, { type: "square", vol: 0.06, when: i * 0.07 }); tone(f / 2, 0.22, { type: "sawtooth", vol: 0.04, when: i * 0.07 }); }); tone(1568, 0.8, { type: "triangle", vol: 0.12, when: 0.38 }); noise(0.5, { vol: 0.08, freq: 3500, ftype: "highpass", when: 0.35 }); },
+  stamp() { noise(0.07, { vol: 0.22, freq: 500 }); tone(140, 0.12, { type: "triangle", vol: 0.18, slideTo: 80 }); [880, 1108.7, 1318.5].forEach((f, i) => tone(f, 0.5, { type: "sine", vol: 0.09, when: 0.12 + i * 0.09 })); },
   lose() { [392, 349.23, 311.13, 261.63].forEach((f, i) => tone(f, 0.4, { type: "triangle", vol: 0.15, when: i * 0.22 })); }
 };
 
@@ -2435,7 +2597,7 @@ function speak(text, slow) {
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ko-KR";
     if (koVoice) u.voice = koVoice;
-    u.rate = slow ? RATE_SLOW : RATE_NORMAL;
+    u.rate = typeof slow === "number" ? slow : slow ? RATE_SLOW : RATE_NORMAL;
     u.pitch = 1;
     u.volume = 1;
     u.onstart = () => document.body.classList.add("speaking");
@@ -2570,6 +2732,9 @@ function startFloor(pack, idx) {
   G.bossBeaten = false; G.diedInBoss = false; G.beforeSent = {};
   bossItems().concat(pack.dialogues || []).forEach(it => { G.beforeSent[it.id] = sentProgress[it.id] ? sentProgress[it.id].masteryLevel : 0; });
   G.introIdx = 0;
+  G.mana = 0; G.fever = 0; G.loose = false; G.runCoins = 0; G.ffUsed = false;
+  document.body.classList.remove("fever", "echo");
+  renderMana();
   setState("PREP_INTRO");
   showIntroCard();
 }
@@ -2790,7 +2955,7 @@ function spawnNext() {
   }
   const W = WAVES[G.wave];
   const t = G.target = G.queue.shift();
-  G.wrongThis = false; G.peeked = false; G.busy = false;
+  G.wrongThis = false; G.peeked = false; G.busy = false; G.ffUsed = false;
   const isBoss = W.type === "read" && G.queue.length === 0;
   const m = $("#monster");
   m.className = "monster spawn" + (isBoss ? " boss" : "");
@@ -2798,7 +2963,7 @@ function spawnNext() {
   G.mProg = 0; setMonsterPos();
   renderBubble(false);
   G.mState = "walk";
-  $$(".hslot").forEach(s => s.classList.remove("reveal", "bad", "good"));
+  $$(".hslot").forEach(s => s.classList.remove("reveal", "bad", "good", "ff"));
   if (W.type !== "read") after(250, () => speak(t.hangul));
 }
 function renderBubble(revealed) {
@@ -2842,6 +3007,8 @@ function answer(i) {
   if (G.state !== "DUNGEON" || G.busy || !G.target || G.paused || G.mState === "dead") return;
   const w = G.hot[i]; if (!w) return;
   const slot = $$(".hslot")[i];
+  if (slot.classList.contains("ff")) return;
+  if (!strictSetup()) G.loose = true;
   if (w.id === G.target.id) hitMonster(slot);
   else missMonster(slot);
 }
@@ -2875,10 +3042,13 @@ function hitMonster(slot) {
     if (!G.wrongThis) { G.combo++; recordCorrect(t); } else G.combo = 0;
     G.maxCombo = Math.max(G.maxCombo, G.combo);
     const mult = 1 + Math.floor(Math.max(0, G.combo - 1) / 2) * 0.5;
-    const pts = G.wrongThis ? 40 : Math.round(100 * mult);
+    const fm = feverMult();
+    const pts = (G.wrongThis ? 40 : Math.round(100 * mult)) * fm;
     G.score += pts;
     updateHud();
     floatText("+" + pts, mb.x, mb.y - mb.h * 0.4, "");
+    addCoins((G.wrongThis ? 1 : 5 + (G.combo >= 3 ? 2 : 0)) * fm, mb.x + 40, mb.y - mb.h * 0.1);
+    afterCorrect(!G.wrongThis);
     if (G.combo >= 2) after(180, () => floatText("COMBO x" + G.combo + "!", mb.x, mb.y - mb.h * 0.9, "combo"));
     renderBubble(true);
     setTimeout(() => $("#monster").classList.add("dead"), 110);
@@ -3173,6 +3343,7 @@ function bossHit() {
       G.score += pts;
       updateHud();
       floatText("+" + pts, m.x, m.y - m.h * 0.3, "");
+      addCoins(B.first ? 6 : 2, m.x + 40, m.y);
       if (G.combo >= 2) after(160, () => floatText("COMBO x" + G.combo + "!", m.x, m.y - m.h * 0.7, "combo"));
       after(380, () => speak(it.hangul));
       after(2100, () => { if (B.hp <= 0) bossDefeated(); else nextBossRound(); });
@@ -3340,6 +3511,7 @@ function startDialogue(retry) {
   G.dlg = { list: G.pack.dialogues.slice(), idx: 0, first: true, npc: "" };
   $("#dlgKnight").innerHTML = svg128(CHAR.knight());
   $("#tavernShelf").innerHTML = ["latte", "iced_coffee", "water", "bowl", "bag"].map(k => `<span>${renderIntentBadgeSVG(k)}</span>`).join("");
+  renderDecor();
   applyVisOpt();
   $("#dlgTitle").textContent = G.pack.dailyReview ? "Daily Mixed Review" : `Duel Dialog · Hari ${G.pack.day}`;
   $("#earToggle").classList.toggle("on", !!settings.earMode);
@@ -3383,7 +3555,7 @@ function knightPose(cls) {
 }
 function renderDialogue() {
   const D = G.dlg, d = D.list[D.idx];
-  D.first = true; G.busy = false; D.wrongTok = (D.wrongTok || 0) + 1;
+  D.first = true; G.busy = false; D.wrongTok = (D.wrongTok || 0) + 1; G.ffUsed = false;
   const npc = d.npc || G.pack.npc || "new_friend";
   const key = ciKey(d.sceneKey, d.npc_ko);
   D.key = key;
@@ -3441,6 +3613,7 @@ function chooseDialogue(btn) {
   if (G.busy || btn.disabled || G.state !== "DIALOGUE_BOSS") return;
   const D = G.dlg, d = D.list[D.idx], o = D.opts[+btn.dataset.oi];
   const ik = ciKey(o.intentIcon, o.ko);
+  if (!strictSetup()) G.loose = true;
   if (o.correct) {
     G.busy = true;
     D.wrongTok++;
@@ -3448,10 +3621,13 @@ function chooseDialogue(btn) {
     $$("#dlgOpts .dopt").forEach(b => { if (b !== btn) b.disabled = true; });
     if (D.first) { recordSent(dlgItem(d, G.pack.npc), true); G.combo++; } else G.combo = 0;
     G.maxCombo = Math.max(G.maxCombo, G.combo);
-    const pts = D.first ? 200 : 80;
-    G.score += pts;
-    updateHud();
     SFX.chime();
+    const fm = feverMult();
+    const pts = (D.first ? 200 : 80) * fm;
+    G.score += pts;
+    const coinGain = (D.first ? 8 + (G.combo >= 3 ? 2 : 0) : 2) * fm;
+    afterCorrect(D.first);
+    updateHud();
     hideSticker();
     setCiPanel(ik, /\?/.test(o.ko), "left", true);
     const kn = $("#dlgKnight");
@@ -3463,6 +3639,7 @@ function chooseDialogue(btn) {
     const k = rectCenter(kn);
     burst(k.x, k.y - k.h * 0.2, ["#FFD66B", "#FFF3C4", "#F4A236"], 18);
     floatText("+" + pts, k.x, k.y - k.h * 0.6, "");
+    addCoins(coinGain, k.x + 50, k.y - k.h * 0.3);
     if (G.combo >= 2) after(160, () => floatText("COMBO x" + G.combo + "!", k.x, k.y - k.h, "combo"));
     D.lastReply = o.ko;
     after(350, () => speak(o.ko));
@@ -3485,6 +3662,7 @@ function chooseDialogue(btn) {
   }
   btn.disabled = true;
   btn.classList.add("bad");
+  if (/잘\s*먹었습니다/.test(o.ko) || ik === "empty_bowl") unlock("door");
   if (D.first) recordSent(dlgItem(d, G.pack.npc), false);
   D.first = false;
   G.combo = 0;
@@ -3526,9 +3704,14 @@ function dialogueNext() {
 function floorClear() {
   if (G.pack && G.pack.survival) markSurvivalPlayed(G.pack.day || 0);
   else if (G.pack && !G.pack.review) { cleared[G.pack.id] = true; save(LS_CLEAR, cleared); }
+  const strict = strictSetup() && !G.loose;
+  G.fever = 0; renderMana();
   setState("FLOOR_CLEAR");
   SFX.fanfare();
-  $("#clearStats").innerHTML = `<div class="stat"><b>${G.score}</b><small>Skor</small></div><div class="stat"><b>x${G.maxCombo}</b><small>Combo Maks</small></div><div class="stat"><b>${G.hp}/${MAX_HP}</b><small>Hati</small></div>`;
+  addCoins(G.pack && G.pack.dailyReview ? 50 : G.pack && G.pack.survival ? 40 : 30);
+  $("#clearStats").innerHTML = `<div class="stat"><b>${G.score}</b><small>Skor</small></div><div class="stat"><b>x${G.maxCombo}</b><small>Combo Maks</small></div><div class="stat"><b>${G.hp}/${MAX_HP}</b><small>Hati</small></div><div class="stat stat-coin"><b>+${G.runCoins || 0}</b><small>Koin</small></div>`;
+  if (strict) unlock("ear");
+  checkRegularAch();
   $("#clearList").innerHTML = G.words.map(w => {
     const p = progress[w.id] || { masteryLevel: 0, wrong: 0, correct: 0 };
     const b = G.before[w.id] || 0;
@@ -3614,6 +3797,8 @@ function setPaused(p) {
 let bookTab = "vocab";
 function renderBook() {
   $$("#bookTabs button").forEach(b => b.classList.toggle("sel", b.dataset.tab === bookTab));
+  $("#modalBook").classList.toggle("tab-stamp", bookTab === "stamp");
+  if (bookTab === "stamp") { renderBookStamps(); return; }
   if (bookTab === "sent") { renderBookSent(); return; }
   const list = learnedEntries();
   const mastered = list.filter(([, p]) => p.masteryLevel >= 3).length;
@@ -3727,6 +3912,377 @@ function parseDeck(text) {
 }
 
 /* ---------- Events ---------- */
+function strictSetup() { return !!settings.earMode && settings.visOpt === false; }
+/* ===== Round 6: Koin Tavern, Toko, Mana/Fever, Skill Darurat, Stempel ===== */
+const LS_META = "dungeonHangul.meta.v1";
+let meta = Object.assign({ coins: 0, owned: [], equipped: [], ach: {}, opened: false }, load(LS_META, {}) || {});
+if (!Array.isArray(meta.owned)) meta.owned = [];
+if (!Array.isArray(meta.equipped)) meta.equipped = [];
+if (!meta.ach || typeof meta.ach !== "object") meta.ach = {};
+meta.coins = Math.max(0, Math.floor(+meta.coins || 0));
+function saveMeta() { save(LS_META, meta); }
+function isOn(k) { return meta.owned.includes(k) && meta.equipped.includes(k); }
+
+const SHOP_ITEMS = [
+  { k: "flower", ko: "꽃", ro: "kkot", id: "bunga (vas kecil di ujung meja counter)", price: 40, cat: "decor" },
+  { k: "lantern", ko: "등불", ro: "deungbul", id: "lentera gantung", price: 60, cat: "decor" },
+  { k: "window", ko: "창문", ro: "changmun", id: "jendela (langit malam berbintang)", price: 80, cat: "decor" },
+  { k: "shelf", ko: "책장", ro: "chaekjang", id: "rak buku (dengan guci kecil)", price: 100, cat: "decor" },
+  { k: "cat", ko: "고양이", ro: "goyangi", id: "kucing (tidur melingkar)", price: 150, cat: "decor" },
+  { k: "glasses", ko: "안경", ro: "angyeong", id: "kacamata bulat", price: 50, cat: "knight" },
+  { k: "hat", ko: "모자", ro: "moja", id: "topi baret petualang", price: 90, cat: "knight" },
+  { k: "cape", ko: "망토", ro: "mangto", id: "jubah rune teal", price: 130, cat: "knight" }
+];
+
+function flowerHead(x, y, c, d) {
+  let s = "";
+  for (let i = 0; i < 5; i++) { const a = (i * 72 - 90) * Math.PI / 180; s += `<circle cx="${(x + 3.6 * Math.cos(a)).toFixed(1)}" cy="${(y + 3.6 * Math.sin(a)).toFixed(1)}" r="3.3" fill="${c}" stroke-width="1.3"/>`; }
+  return s + `<circle cx="${x}" cy="${y}" r="2.4" fill="#FFD66B" stroke="${d}" stroke-width="1.2"/>`;
+}
+const DECOR_ART = {
+  flower: () => '<ellipse cx="32" cy="60" rx="14" ry="2.5" fill="#000" opacity=".3" stroke="none"/>' +
+    '<path d="M32 38L23 19M32 38V12M32 38l9-16" fill="none" stroke="#3E8E41" stroke-width="2.6"/>' +
+    '<path d="M27 31c-6-1-8-5-7-8 4 0 7 3 7 8z" fill="#5DBB63" stroke-width="1.5"/><path d="M37 30c6-2 8-6 6-9-4 1-6 4-6 9z" fill="#5DBB63" stroke-width="1.5"/>' +
+    flowerHead(23, 18, "#FF7A9A", "#C94B6E") + flowerHead(32, 11, "#F4A236", "#B8730E") + flowerHead(41, 21, "#FF9DB5", "#C9637F") +
+    '<path d="M21 36h22v5H21z" fill="#2A7D89"/>' +
+    '<path d="M23 41h18l-2 15a4 4 0 0 1-4 3.5h-6a4 4 0 0 1-4-3.5z" fill="#3CA6B5"/>' +
+    '<path d="M33 41h8l-2 15a4 4 0 0 1-4 3.5h-2z" fill="#2A7D89" stroke="none"/>' +
+    '<path d="M27 44v10" stroke="#A8E6EE" stroke-width="2.2"/>',
+  lantern: () => '<circle class="lan-glow" cx="32" cy="33" r="23" fill="#FFB547" opacity=".3" stroke="none"/>' +
+    '<path d="M32 0v9" stroke="#6B4A2E" stroke-width="2"/><circle cx="32" cy="10.5" r="2.4" fill="none" stroke="#C89648" stroke-width="2"/>' +
+    '<path d="M21 13h22l-4 7H25z" fill="#C89648"/><path d="M32 13h11l-4 7h-7z" fill="#8A6028" stroke="none"/>' +
+    '<path d="M24 20h16v23H24z" fill="#FFC861"/><path d="M33 20h7v23h-7z" fill="#F4A236" stroke="none"/>' +
+    '<path class="lan-flame" d="M32 25c-3 4-5 6-5 9a5 5 0 0 0 10 0c0-3-2-5-5-9z" fill="#FFF1B0" stroke="#E5891A" stroke-width="1.6"/>' +
+    '<path d="M24 20v23M40 20v23" stroke="#8A6028" stroke-width="2.6"/>' +
+    '<path d="M21 43h22l-3 5H24z" fill="#8A6028"/><path d="M29 48h6v3h-6z" fill="#C89648"/>',
+  window: () => '<path d="M8 58V27a24 24 0 0 1 48 0v31z" fill="#8C8276"/>' +
+    '<path d="M44 8.5a24 24 0 0 1 12 18.5V58h-6V27a18 18 0 0 0-6-13.5z" fill="#6E655A" stroke="none"/>' +
+    '<path d="M14 56V28a18 18 0 0 1 36 0v28z" fill="#1E2C4F"/>' +
+    '<path d="M14.5 46h35v9.5h-35z" fill="#2B3F6B" stroke="none"/>' +
+    '<path d="M42 18.5a6 6 0 1 0 4.5 9.5a5 5 0 1 1-4.5-9.5z" fill="#FFF3C4" stroke-width="1.4"/>' +
+    '<g class="win-stars" fill="#FFF3C4" stroke="none"><circle cx="22" cy="21" r="1.4"/><circle cx="27" cy="31" r="1.1"/><circle cx="20" cy="40" r="1.2"/><circle cx="45" cy="40" r="1.1"/><circle cx="36" cy="17" r="1"/></g>' +
+    '<path d="M32 10v46M14 36h36" stroke="#5A4632" stroke-width="3"/>' +
+    '<path d="M6 56h52v6H6z" fill="#6E6458"/>' +
+    '<path d="M8 27h6M50 27h6M9 43h5M50 43h5M17 12l3 4M47 12l-3 4" stroke="#5E564C" stroke-width="1.6"/>',
+  shelf: () => '<path d="M7 8h50v50H7z" fill="#6B4425"/>' +
+    '<path d="M11 12h42v19H11zM11 35h42v19H11z" fill="#3E2614" stroke="none"/>' +
+    '<path d="M7 31h50v4H7zM7 54h50v4H7z" fill="#8A5A2E"/>' +
+    '<path d="M13 15h6v16h-6z" fill="#C0392B"/><path d="M19 13h5v18h-5z" fill="#2E86AB"/><path d="M24.5 17l5-1 3 15-5 1z" fill="#F4A236"/>' +
+    '<path d="M40 14h6v4h-6z" fill="#8A6028"/><path d="M41 18c-4 0-5 3-5 6 0 4 3 7 7 7s7-3 7-7c0-3-1-6-5-6z" fill="#4EA95C"/><path d="M39 22c0 3 1 5 3 6" stroke="#9BE3A3" stroke-width="1.8" fill="none"/>' +
+    '<path d="M13 40h5v14h-5z" fill="#7D4E9E"/><path d="M18 38h6v16h-6z" fill="#E9B949"/><path d="M24 41h5v13h-5z" fill="#3CA6B5"/>' +
+    '<path d="M37 44h12l-2 10h-8z" fill="#C46A3A"/><path d="M36 42h14v3H36z" fill="#9A4E28"/>',
+  cat: () => '<ellipse cx="32" cy="58" rx="25" ry="3" fill="#000" opacity=".3" stroke="none"/>' +
+    '<g class="cat-breathe">' +
+    '<path d="M50 50c8 2 9-8 3-10" fill="none" stroke="#1B141D" stroke-width="7"/><path d="M50 50c8 2 9-8 3-10" fill="none" stroke="#F2A65A" stroke-width="3.4"/>' +
+    '<path d="M10 50c0-10 10-17 23-17s22 7 22 15c0 6-5 9-12 9H18c-5 0-8-3-8-7z" fill="#F2A65A"/>' +
+    '<path d="M27 56.5c10 .5 21-.5 26-6.5 1 4-3 7-9 7H25z" fill="#C97B32" stroke="none"/>' +
+    '<path d="M28 36c3 3 4 7 3 11M38 35c2 3 2 7 1 10M46 39c1 3 1 6 0 8" stroke="#C97B32" stroke-width="2" fill="none"/>' +
+    '</g>' +
+    '<path d="M7 42l3-11 7 6z" fill="#F2A65A"/><path d="M27 41l-2-11-7 6z" fill="#F2A65A"/>' +
+    '<circle cx="17" cy="45" r="10" fill="#F2A65A"/>' +
+    '<path d="M12 45q2.5 2 5 0M19 45q2.5 2 5 0" fill="none" stroke-width="1.8"/>' +
+    '<path d="M16.5 48h2l-1 1.2z" fill="#E0708F" stroke-width="1"/>' +
+    '<ellipse cx="11.5" cy="49" rx="2" ry="1.2" fill="#FF9DB5" stroke="none"/><ellipse cx="22.5" cy="49" rx="2" ry="1.2" fill="#FF9DB5" stroke="none"/>' +
+    '<ellipse cx="26" cy="55" rx="4.2" ry="2.6" fill="#FFE2C2"/>' +
+    '<g class="cat-z" fill="none" stroke="#CFE8FF"><path d="M31 14h7l-7 7h7" stroke-width="2.2"/><path d="M41 5h5l-5 5h5" stroke-width="1.8"/></g>',
+  glasses: () => '<path d="M5 30l9-4M59 30l-9-4" stroke="#8A6028" stroke-width="3"/>' +
+    '<circle cx="20" cy="34" r="11" fill="#CFEFF5" fill-opacity=".55" stroke="#C89648" stroke-width="3.4"/>' +
+    '<circle cx="44" cy="34" r="11" fill="#CFEFF5" fill-opacity=".55" stroke="#C89648" stroke-width="3.4"/>' +
+    '<path d="M28 31q4-4 8 0" fill="none" stroke="#C89648" stroke-width="3"/>' +
+    '<path d="M14 30l4-3M38 30l4-3" stroke="#FFFFFF" stroke-width="2.2"/>',
+  hat: () => '<ellipse cx="32" cy="50" rx="21" ry="3" fill="#000" opacity=".25" stroke="none"/>' +
+    '<path d="M10 38c0-12 10-20 24-20s22 8 22 16c0 5-4 8-10 9-8 1-20 1-28 0-5-1-8-2-8-5z" fill="#8E2C3A"/>' +
+    '<path d="M40 19.5c9 2 16 8.5 16 14.5 0 5-4 8-10 9-4 .5-8 .7-12 .7 8-4 10-14 6-24.2z" fill="#6A1E2A" stroke="none"/>' +
+    '<path d="M13 40c10 3 27 3 39 0v4.5c-12 3-29 3-39 0z" fill="#C89648"/>' +
+    '<path d="M31 18c0-4 2-6 4.5-6" fill="none" stroke-width="3"/>' +
+    '<circle cx="22" cy="34" r="3.5" fill="#F4C542"/>' +
+    '<path d="M18 27c3-4 7-6 11-6" stroke="#B9505F" stroke-width="2.4" fill="none"/>',
+  cape: () => '<path d="M20 10h24l9 44c-6 5-14 7-21 7s-15-2-21-7z" fill="#1E7F8A"/>' +
+    '<path d="M32 10h12l9 44c-6 5-14 7-21 7z" fill="#145A63" stroke="none"/>' +
+    '<path d="M20 10h24l-2 6H22z" fill="#0F4A52"/>' +
+    '<circle cx="32" cy="13" r="4" fill="#F4C542"/>' +
+    '<path d="M32 29l6 7-6 7-6-7z" fill="none" stroke="#F4C542" stroke-width="2.4"/><path d="M32 32.5v7M29 36h6" stroke="#F4C542" stroke-width="1.6"/>' +
+    '<path d="M24 20l-4 30" stroke="#5FC3CE" stroke-width="2.4" fill="none"/>'
+};
+function decorSvg(k, cls) {
+  return `<svg class="${cls || ""}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#1B141D" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">${DECOR_ART[k]()}</g></svg>`;
+}
+/* Knight cosmetics: cape colours + overlays, read live by CHAR.knight() */
+function knightCapeSvg() {
+  const teal = isOn("cape");
+  const c1 = teal ? "#1E7F8A" : "#6A2C70", c2 = teal ? "#145A63" : "#4A1D50", c3 = teal ? "#F4C542" : "#8E4596";
+  return cel("M50 60c-20 14-32 36-34 62 16 4 32 2 40-2l4-56z", c1, `<path d="M16 60h20v66H16z" fill="${c2}"/><path d="M46 72c-6 14-10 30-10 46" stroke="${c3}" stroke-width="4" fill="none"/>` +
+    (teal ? '<path d="M30 92l5 6-5 6-5-6z" fill="none" stroke="#F4C542" stroke-width="2.6"/>' : ""));
+}
+function knightCosmetics() {
+  let s = "";
+  if (isOn("glasses")) s += '<g class="k-glasses"><circle cx="58" cy="51" r="7" fill="#FFFFFF" fill-opacity=".14" stroke="#E9B949" stroke-width="2.6"/><circle cx="76" cy="51" r="7" fill="#FFFFFF" fill-opacity=".14" stroke="#E9B949" stroke-width="2.6"/><path d="M65 50h4M51 49l-9-2M83 49l9-2" stroke="#E9B949" stroke-width="2.6" fill="none"/></g>';
+  if (isOn("hat")) s += '<g class="k-hat"><path d="M33 22c2-12 18-18 32-15 12 2 20 9 18 15-1 4-6 6-12 6-12 1-28 1-34-1-3-1-4-3-4-5z" fill="#8E2C3A"/><path d="M66 7.5c10 2 18 8 16.5 14-1 3.5-5 5.5-10.5 5.5 4-6 1-15-6-19.5z" fill="#6A1E2A" stroke="none"/><path d="M35 24c12 3 34 3 47-1l-1 5c-12 3-32 3-45 0z" fill="#C89648"/><path d="M58 7c0-4 3-6 6.5-6" fill="none" stroke-width="3.5"/><circle cx="45" cy="20" r="3.5" fill="#F4C542"/></g>';
+  return s;
+}
+function refreshKnights() {
+  ["#knight", "#bossKnight", "#dlgKnight"].forEach(sel => { const el = $(sel); if (el && el.innerHTML) el.innerHTML = svg128(CHAR.knight()); });
+  const th = $("#titleHero"); if (th) th.innerHTML = svg128(CHAR.knight(), "bob") + svg128(CHAR.campfire(), "bob2") + svg128(CHAR.slime(), "bob");
+  const pv = $("#shopPreview"); if (pv && !$("#modalShop").classList.contains("hidden")) renderShopPreview();
+}
+function renderDecor() {
+  document.body.classList.toggle("has-lantern", isOn("lantern"));
+  const L = $("#tavernDecor");
+  if (L) L.innerHTML = ["window", "lantern", "flower", "cat"].filter(isOn).map(k => `<div class="decor decor-${k}">${decorSvg(k)}</div>`).join("");
+  const sh = $("#tavernShelf");
+  if (sh) {
+    let b = sh.querySelector(".decor-books");
+    if (isOn("shelf")) { if (!b) { b = document.createElement("span"); b.className = "decor-books"; b.innerHTML = decorSvg("shelf"); sh.appendChild(b); } }
+    else if (b) b.remove();
+  }
+  $$(".camp-scene").forEach(c => {
+    let cat = c.querySelector(".camp-cat");
+    if (isOn("cat")) { if (!cat) { cat = document.createElement("div"); cat.className = "camp-cat"; cat.innerHTML = decorSvg("cat"); c.appendChild(cat); } }
+    else if (cat) cat.remove();
+  });
+}
+
+/* Coins */
+const COIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="17.5" rx="8" ry="3.2" fill="#B07A22" stroke="#3A240F" stroke-width="1.4"/><ellipse cx="12" cy="14" rx="8" ry="3.2" fill="#D9A23E" stroke="#3A240F" stroke-width="1.4"/><ellipse cx="12" cy="10.5" rx="8" ry="3.2" fill="#F1C25A" stroke="#3A240F" stroke-width="1.4"/><ellipse cx="12" cy="10.5" rx="4" ry="1.4" fill="none" stroke="#FFF0B8" stroke-width="1.2"/></svg>';
+function renderCoins(pop) {
+  const n = $("#coinNum"); if (n) n.textContent = meta.coins;
+  const s = $("#shopCoins"); if (s) s.innerHTML = COIN_SVG + `<b>${meta.coins}</b>`;
+  if (pop) { const b = $("#coinBadge"); if (b) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
+}
+function addCoins(n, x, y) {
+  n = Math.round(n);
+  if (!(n > 0)) return;
+  meta.coins += n; G.runCoins = (G.runCoins || 0) + n; saveMeta();
+  renderCoins(true);
+  if (x != null) floatText("+" + n + " koin", x, y, "coin");
+}
+function openingBonus() {
+  if (meta.opened) return;
+  meta.opened = true;
+  const days = (survival.completedDays || []).length;
+  const floors = Object.keys(cleared || {}).length;
+  const learned = learnedEntries();
+  const mastered = learned.filter(([, p]) => p.masteryLevel >= 3).length;
+  const bonus = Math.min(300, days * 15 + floors * 15 + mastered * 3 + learned.length);
+  if (bonus > 0) { meta.coins += bonus; setTimeout(() => toast(`Hadiah pembuka untuk pemain lama: +${bonus} Koin Tavern!`), 900); }
+  saveMeta();
+}
+
+/* Mana / Fever */
+const MANA_MAX = 5;
+const RATE_ECHO = 0.55;
+function crystalSvg(cls) { return `<svg viewBox="0 0 16 20" class="cr ${cls}" aria-hidden="true"><path class="cr-b" d="M8 1l6.5 5v8L8 19l-6.5-5V6z"/><path class="cr-f" d="M8 1v18M1.5 6L8 10l6.5-4"/></svg>`; }
+function feverMult() { return G.fever > 0 ? 2 : 1; }
+function renderMana() {
+  const bar = $("#manaBar");
+  if (bar) {
+    const f = G.fever > 0, m = G.mana || 0;
+    bar.innerHTML = Array.from({ length: MANA_MAX }, (_, i) => crystalSvg(f ? "fever" : i < m ? "on" : "")).join("");
+    bar.title = f ? `FEVER x2 · ${G.fever} soal lagi` : `Kristal rune ${m}/${MANA_MAX}`;
+  }
+  const fb = $("#feverBadge"); if (fb) fb.textContent = "FEVER x2" + (G.fever > 0 ? " · " + G.fever : "");
+  document.body.classList.toggle("fever", G.fever > 0);
+  updateSkills();
+}
+function startFever() {
+  G.fever = 3; G.mana = MANA_MAX;
+  SFX.fever();
+  unlock("fever");
+  const st = $(G.state === "DUNGEON" ? "#arena" : "#scr-dialogue .boss-stage");
+  if (st) { const r = rectCenter(st); floatText("FEVER x2!", r.x, r.y - r.h * 0.15, "combo fever-t"); }
+}
+function endFever() { G.fever = 0; G.mana = 1; }
+function afterCorrect(firstTry) {
+  if (G.fever > 0) { G.fever--; if (G.fever === 0) endFever(); renderMana(); return; }
+  if (!firstTry) return;
+  const gain = G.state === "DIALOGUE_BOSS" && (settings.earMode || settings.visOpt === false) ? 2 : 1;
+  G.mana = Math.min(MANA_MAX, (G.mana || 0) + gain);
+  if (G.mana >= MANA_MAX) startFever();
+  renderMana();
+}
+
+/* Skills: 50/50 (Q) and Echo Pelan (E) */
+const SKILL_SVG = {
+  ff: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#F4E3C1" stroke="#2B1B14" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="#D9443B" stroke="none"/><path d="M12 3v18" stroke="#2B1B14" stroke-width="1.8"/><path d="M5.5 9.5l3 5M8.5 9.5l-3 5" stroke="#2B1B14" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  echo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h3l4-3v10l-4-3H3z" fill="#3CC7D6" stroke="#0E3B42" stroke-width="1.4" stroke-linejoin="round"/><path d="M14 9a4 4 0 0 1 0 6M16.8 6.5a7.5 7.5 0 0 1 0 11M19.5 4a11 11 0 0 1 0 16" fill="none" stroke="#3CC7D6" stroke-width="1.8" stroke-linecap="round"/></svg>'
+};
+function skillCost(k) { return G.fever > 0 ? 0 : (k === "ff" ? 2 : 1); }
+function dlgActive() { return G.state === "DIALOGUE_BOSS" && G.dlg && !G.busy && !G.dlgWaiting && !$("#dlgOpts").classList.contains("hidden"); }
+function dngActive() { return G.state === "DUNGEON" && G.target && !G.busy && G.mState !== "dead"; }
+function skillAvail(k) {
+  if (G.paused) return false;
+  if (k === "ff") {
+    if (G.ffUsed) return false;
+    if (dlgActive()) return $$("#dlgOpts .dopt").filter(b => !b.disabled).length > 2;
+    if (dngActive()) return $$(".hslot").filter(s => !s.classList.contains("ff")).length > 3;
+    return false;
+  }
+  return dlgActive() || dngActive();
+}
+function updateSkills() {
+  $$(".skill").forEach(b => {
+    const k = b.dataset.skill, c = skillCost(k);
+    b.disabled = !(skillAvail(k) && (G.mana || 0) >= c);
+    b.classList.toggle("free", c === 0);
+    const cc = b.querySelector(".sk-c"); if (cc) cc.textContent = c === 0 ? "0" : String(c);
+  });
+}
+function useSkill(k) {
+  if (!(G.state === "DUNGEON" || G.state === "DIALOGUE_BOSS") || G.paused || anyModalOpen()) return;
+  if (!skillAvail(k)) { SFX.soft(); return; }
+  const c = skillCost(k);
+  if ((G.mana || 0) < c) { toast(`Butuh ${c} kristal rune.`); SFX.soft(); return; }
+  G.mana -= c;
+  SFX.crystal();
+  if (k === "ff") doFifty(); else doEcho();
+  renderMana();
+}
+function doFifty() {
+  G.ffUsed = true;
+  if (G.state === "DIALOGUE_BOSS") {
+    const bad = shuffle($$("#dlgOpts .dopt").filter(b => !b.disabled && !G.dlg.opts[+b.dataset.oi].correct));
+    if (bad[0]) { bad[0].disabled = true; bad[0].classList.add("ff"); }
+  } else {
+    const idx = shuffle(G.hot.map((w, i) => i).filter(i => G.hot[i].id !== G.target.id && !$$(".hslot")[i].classList.contains("ff"))).slice(0, 2);
+    idx.forEach(i => $$(".hslot")[i].classList.add("ff"));
+  }
+}
+function doEcho() {
+  const tok = G.echoTok = (G.echoTok || 0) + 1;
+  document.body.classList.add("echo");
+  setTimeout(() => { if (G.echoTok === tok) document.body.classList.remove("echo"); }, 2800);
+  if (G.state === "DIALOGUE_BOSS") {
+    const D = G.dlg, d = D.list[D.idx];
+    speak(d.npc_ko, RATE_ECHO);
+    const tip = $("#dlgTip");
+    if (d.situationTip) {
+      tip.classList.remove("hidden");
+      clearTimeout(doEcho._t);
+      doEcho._t = setTimeout(() => { if (G.dlg === D && D.first && D.list[D.idx] === d) tip.classList.add("hidden"); }, 4000);
+    }
+  } else {
+    const t = G.target, type = WAVES[G.wave].type;
+    speak(t.hangul, RATE_ECHO);
+    let h = type === "read" ? String(t.example_ko || "") : "";
+    if (!h) { const sy = Array.from(t.hangul.replace(/\s/g, "")); h = sy.length > 1 ? sy[0] + "○".repeat(sy.length - 1) : "○ · 1 suku kata"; }
+    const bub = $("#bubble");
+    let el = bub.querySelector(".b-hint");
+    if (!el) { el = document.createElement("div"); el.className = "b-hint"; bub.appendChild(el); }
+    el.textContent = h;
+    setTimeout(() => { if (el.isConnected) el.remove(); }, 4000);
+  }
+}
+
+/* Stamps */
+const ACH = [
+  { k: "door", name: "Salah Masuk Pintu", desc: "Menjawab 「잘 먹었습니다.」 di saat yang salah, misalnya waktu baru masuk pintu." },
+  { k: "ear", name: "Kuping Baja", desc: "Menamatkan 1 Hari atau 1 Lantai dengan Mode Kuping ON dan Visual Opsi OFF." },
+  { k: "fever", name: "Api Membara", desc: "Menyalakan FEVER MODE untuk pertama kali." },
+  { k: "decor", name: "Penghias Tavern", desc: "Membeli dan memasang minimal 2 item dari Toko Tavern." },
+  { k: "regular", name: "Tamu Tetap", desc: "Streak harian 3 hari, atau menamatkan 3 Hari/Lantai berbeda." }
+];
+const SEAL_ICON = {
+  door: c => `<path d="M24 45V25a8 8 0 0 1 16 0v20z" fill="${c}"/><circle cx="35.5" cy="36" r="1.9" fill="#8E2318"/>`,
+  ear: c => `<path d="M21.5 38v-6a10.5 10.5 0 0 1 21 0v6" fill="none" stroke="${c}" stroke-width="3.4"/><rect x="18.5" y="36" width="6.5" height="10" rx="2.2" fill="${c}"/><rect x="39" y="36" width="6.5" height="10" rx="2.2" fill="${c}"/>`,
+  fever: c => `<path d="M32 18c-3 7-11 11-11 19a11 11 0 0 0 22 0c0-8-8-12-11-19z" fill="${c}"/><path d="M32 31c-2 4-5 6-5 9a5 5 0 0 0 10 0c0-3-3-5-5-9z" fill="#8E2318"/>`,
+  decor: c => [0, 72, 144, 216, 288].map(a => { const r = (a - 90) * Math.PI / 180; return `<circle cx="${(32 + 6.5 * Math.cos(r)).toFixed(1)}" cy="${(30 + 6.5 * Math.sin(r)).toFixed(1)}" r="5.2" fill="${c}"/>`; }).join("") + `<circle cx="32" cy="30" r="3.4" fill="#8E2318"/><path d="M32 37v9" stroke="${c}" stroke-width="3"/>`,
+  regular: c => `<path d="M32 45c-9-6.5-13-11-13-16a6.5 6.5 0 0 1 13-2 6.5 6.5 0 0 1 13 2c0 5-4 9.5-13 16z" fill="${c}"/>`
+};
+function sealSvg(k, on) {
+  let d = "";
+  for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2, r = i % 2 ? 26.5 : 29; d += (i ? "L" : "M") + (32 + r * Math.cos(a)).toFixed(1) + " " + (32 + r * Math.sin(a)).toFixed(1); }
+  const base = on ? "#C0392B" : "#4A3B33", shade = on ? "#8E2318" : "#33281F", ring = on ? "#E8796E" : "#5E4D43", ico = on ? "#FBE3D6" : "#6E5C51";
+  return `<svg viewBox="0 0 64 64" class="seal${on ? " on" : ""}" aria-hidden="true"><path d="${d}z" fill="${base}" stroke="#1B0E0A" stroke-width="2" stroke-linejoin="round"/><path d="M50 14a26 26 0 0 1-36 36a26 26 0 0 0 36-36z" fill="${shade}" opacity=".7"/><circle cx="32" cy="32" r="19.5" fill="none" stroke="${ring}" stroke-width="2"/>${SEAL_ICON[k](ico)}</svg>`;
+}
+let stampQueue = [];
+function unlock(k) {
+  if (meta.ach[k]) return;
+  meta.ach[k] = Date.now(); saveMeta();
+  stampQueue.push(k);
+  if (stampQueue.length === 1) showStampToast();
+  if (!$("#modalBook").classList.contains("hidden") && bookTab === "stamp") renderBook();
+}
+function showStampToast() {
+  const k = stampQueue[0]; if (!k) return;
+  const a = ACH.find(x => x.k === k), el = $("#stampToast");
+  el.innerHTML = `<div class="st-seal">${sealSvg(k, true)}</div><div class="st-t"><small>Stempel baru!</small><b>${esc(a.name)}</b></div>`;
+  el.classList.remove("show"); void el.offsetWidth; el.classList.add("show");
+  SFX.stamp();
+  setTimeout(() => { el.classList.remove("show"); stampQueue.shift(); if (stampQueue.length) setTimeout(showStampToast, 350); }, 3200);
+}
+function checkDecorAch() { if (SHOP_ITEMS.filter(it => isOn(it.k)).length >= 2) unlock("decor"); }
+function checkRegularAch() {
+  const n = (survival.completedDays || []).length + Object.keys(cleared || {}).length;
+  if ((survival.dailyStreak || 0) >= 3 || n >= 3) unlock("regular");
+}
+function renderBookStamps() {
+  const got = ACH.filter(a => meta.ach[a.k]).length;
+  $("#bookSum").textContent = `${got}/${ACH.length} stempel terkumpul`;
+  $("#bookList").innerHTML = `<div class="stamp-grid">${ACH.map(a => `<div class="stamp-card parch${meta.ach[a.k] ? " got" : ""}"><div class="sc-seal">${sealSvg(a.k, !!meta.ach[a.k])}</div><div class="sc-txt"><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></div></div>`).join("")}</div>`;
+}
+
+/* Shop */
+let shopPeek = {};
+function renderShopPreview() {
+  const decor = SHOP_ITEMS.filter(it => it.cat === "decor" && isOn(it.k));
+  $("#shopPreview").innerHTML = `<div class="sp-knight">${svg128(CHAR.knight())}</div><div class="sp-decor">${decor.length ? decor.map(it => `<span>${decorSvg(it.k)}</span>`).join("") : '<em>Belum ada dekorasi terpasang</em>'}</div>`;
+}
+function renderShop() {
+  renderCoins(false);
+  renderShopPreview();
+  const card = it => {
+    const own = meta.owned.includes(it.k), on = isOn(it.k), show = own || shopPeek[it.k];
+    const act = !own ? `<button class="btn btn-primary sc-act${meta.coins < it.price ? " poor" : ""}" data-shopact="${it.k}">${COIN_SVG}<b>${it.price}</b></button>`
+      : `<button class="btn sc-act ${on ? "btn-teal" : ""}" data-shopact="${it.k}">${on ? "Lepas" : "Pasang"}</button>`;
+    return `<div class="shop-card parch${own ? " owned" : ""}${on ? " on" : ""}"><div class="sc-art">${decorSvg(it.k)}</div><div class="sc-name"><span class="hangul">${esc(it.ko)}</span><button class="mini-btn" data-shopsay="${esc(it.ko)}" aria-label="Dengar">${icon("speaker")}</button>${own ? "" : `<button class="mini-btn ghost sc-q" data-shopq="${it.k}" aria-label="Intip arti">?</button>`}</div><div class="sc-mean${show ? "" : " hidden"}">${esc(it.ro)} · ${esc(it.id)}</div>${act}</div>`;
+  };
+  $("#shopGrid").innerHTML = `<div class="shop-sec">Dekorasi Tavern</div>` + SHOP_ITEMS.filter(i => i.cat === "decor").map(card).join("") +
+    `<div class="shop-sec">Ksatria</div>` + SHOP_ITEMS.filter(i => i.cat === "knight").map(card).join("");
+}
+function openShop() {
+  SFX.click(); stopSpeech();
+  shopPeek = {};
+  renderShop();
+  openModal("modalShop");
+}
+function shopAction(k) {
+  const it = SHOP_ITEMS.find(x => x.k === k); if (!it) return;
+  if (!meta.owned.includes(k)) {
+    if (meta.coins < it.price) { SFX.soft(); toast(`Koin kurang ${it.price - meta.coins} lagi. Main dulu untuk mengumpulkan koin!`); return; }
+    meta.coins -= it.price; meta.owned.push(k);
+    if (!meta.equipped.includes(k)) meta.equipped.push(k);
+    SFX.coin();
+    after0(() => speak(it.ko));
+  } else {
+    SFX.click();
+    if (meta.equipped.includes(k)) meta.equipped = meta.equipped.filter(x => x !== k);
+    else meta.equipped.push(k);
+  }
+  saveMeta();
+  renderShop(); renderDecor(); refreshKnights(); renderCoins(true);
+  checkDecorAch();
+}
+function after0(fn) { setTimeout(fn, 250); }
+function bindRound6() {
+  $("#btnShop").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5z" fill="currentColor"/><path d="M4 9v11h16V9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9c0 2 1.5 3 3 3s3-1 3-3c0 2 1.5 3 3 3s3-1 3-3c0 2 1.5 3 3 3s3-1 3-3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lbl">Toko</span>';
+  $("#coinBadge").innerHTML = COIN_SVG + '<b id="coinNum">0</b>';
+  $("#shopIco").innerHTML = decorSvg("lantern");
+  $$(".skill").forEach(b => { const k = b.dataset.skill; b.innerHTML = SKILL_SVG[k] + `<span class="sk-l">${k === "ff" ? "50/50" : "Echo"}</span><span class="sk-c">${k === "ff" ? 2 : 1}</span><kbd>${k === "ff" ? "Q" : "E"}</kbd>`; });
+  $("#btnShop").onclick = openShop;
+  $("#coinBadge").onclick = () => { if (G.state === "TITLE") openShop(); };
+  document.addEventListener("click", e => { const b = e.target.closest(".skill"); if (b) { e.preventDefault(); useSkill(b.dataset.skill); } });
+  $("#shopGrid").onclick = e => {
+    const say = e.target.closest("[data-shopsay]"); if (say) { speak(say.dataset.shopsay); return; }
+    const q = e.target.closest("[data-shopq]"); if (q) { SFX.click(); shopPeek[q.dataset.shopq] = !shopPeek[q.dataset.shopq]; renderShop(); return; }
+    const a = e.target.closest("[data-shopact]"); if (a) shopAction(a.dataset.shopact);
+  };
+  openingBonus();
+  renderCoins(false);
+  renderDecor();
+  checkDecorAch();
+  checkRegularAch();
+}
+
 function bind() {
   document.addEventListener("pointerdown", () => ac(), { once: true });
   $("#btnPause").innerHTML = icon("pause");
@@ -3923,11 +4479,14 @@ function bind() {
     if (k === "Escape" || k === "p" || k === "P") {
       if (!$("#modalBook").classList.contains("hidden")) { closeModal("modalBook"); return; }
       if (!$("#modalImport").classList.contains("hidden")) { closeModal("modalImport"); return; }
+      if (!$("#modalShop").classList.contains("hidden")) { closeModal("modalShop"); return; }
       if (G.state !== "TITLE") setPaused(!G.paused);
       return;
     }
     if (k === "m" || k === "M") { $("#btnMute").click(); return; }
     if (anyModalOpen()) return;
+    if (k === "q" || k === "Q") { useSkill("ff"); return; }
+    if (k === "e" || k === "E") { useSkill("echo"); return; }
     if (k === "r" || k === "R") { replayTarget(e.shiftKey); return; }
     if (G.state === "PREP_INTRO") {
       if (k === " " || k === "Enter" || k === "ArrowRight") { e.preventDefault(); introNext(); }
@@ -3968,6 +4527,8 @@ function bind() {
 }
 
 bind();
+bindRound6();
+setInterval(() => { if (G.state === "DUNGEON" || G.state === "DIALOGUE_BOSS") updateSkills(); }, 300);
 setState("TITLE");
 renderTitle();
 setTimeout(checkVoice, 1800);

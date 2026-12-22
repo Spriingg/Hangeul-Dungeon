@@ -1,0 +1,98 @@
+{
+  "name": "Kata Sifat 2: Rasa & Suhu Makanan",
+  "words": [
+    {
+      "id": "cl_a2_1",
+      "hangul": "맛있어요",
+      "roman": "masisseoyo",
+      "meaning_id": "enak (맛있다)",
+      "symbol": "😋",
+      "example_ko": "진짜 맛있어요"
+    },
+    {
+      "id": "cl_a2_2",
+      "hangul": "매워요",
+      "roman": "maewoyo",
+      "meaning_id": "pedas (맵다)",
+      "symbol": "🌶️",
+      "example_ko": "조금 매워요"
+    },
+    {
+      "id": "cl_a2_3",
+      "hangul": "달아요",
+      "roman": "darayo",
+      "meaning_id": "manis (달다)",
+      "symbol": "🍯",
+      "example_ko": "너무 달아요"
+    },
+    {
+      "id": "cl_a2_4",
+      "hangul": "짜요",
+      "roman": "jjayo",
+      "meaning_id": "asin (짜다)",
+      "symbol": "🧂",
+      "example_ko": "좀 짜요"
+    },
+    {
+      "id": "cl_a2_5",
+      "hangul": "뜨거워요",
+      "roman": "tteugeowoyo",
+      "meaning_id": "panas, untuk benda/makanan (뜨겁다)",
+      "symbol": "♨️",
+      "example_ko": "국이 뜨거워요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_a2_b1",
+      "hangul": "빵이 맛있어요",
+      "roman": "ppangi masisseoyo",
+      "meaning_id": "Rotinya enak.",
+      "words": [
+        "빵이",
+        "맛있어요"
+      ]
+    },
+    {
+      "id": "cl_a2_b2",
+      "hangul": "김치가 매워요",
+      "roman": "gimchiga maewoyo",
+      "meaning_id": "Kimchinya pedas.",
+      "words": [
+        "김치가",
+        "매워요"
+      ]
+    },
+    {
+      "id": "cl_a2_b3",
+      "hangul": "사과가 달아요",
+      "roman": "sagwaga darayo",
+      "meaning_id": "Apelnya manis.",
+      "words": [
+        "사과가",
+        "달아요"
+      ]
+    },
+    {
+      "id": "cl_a2_b4",
+      "hangul": "국이 안 짜요",
+      "roman": "gugi an jjayo",
+      "meaning_id": "Supnya tidak asin.",
+      "words": [
+        "국이",
+        "안",
+        "짜요"
+      ]
+    },
+    {
+      "id": "cl_a2_b5",
+      "hangul": "물이 뜨거워요",
+      "roman": "muri tteugeowoyo",
+      "meaning_id": "Airnya panas.",
+      "words": [
+        "물이",
+        "뜨거워요"
+      ]
+    }
+  ]
+}

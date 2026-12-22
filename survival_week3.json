@@ -1,0 +1,1523 @@
+{
+  "type": "survival_pack",
+  "week": 3,
+  "title": "Minggu 3: Basic Convo & Kenalan",
+  "days": [
+    {
+      "day": 15,
+      "title": "Perkenalan: 이에요 / 예요",
+      "npc": "new_friend",
+      "grammarFormula": "[Benda berakhiran konsonan] + 이에요 · [berakhiran vokal] + 예요 = adalah [Benda]",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d15_c1",
+          "hangul": "저는 사라예요",
+          "roman": "jeoneun sarayeyo",
+          "meaning_id": "saya Sara",
+          "contextCue": "🙋",
+          "slots": [
+            {
+              "text": "저는",
+              "slotType": "fixed"
+            },
+            {
+              "text": "사라",
+              "slotType": "noun"
+            },
+            {
+              "text": "예요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person1"
+        },
+        {
+          "id": "d15_c2",
+          "hangul": "저는 학생이에요",
+          "roman": "jeoneun haksaengieyo",
+          "meaning_id": "saya pelajar",
+          "contextCue": "🎒",
+          "slots": [
+            {
+              "text": "저는",
+              "slotType": "fixed"
+            },
+            {
+              "text": "학생",
+              "slotType": "noun"
+            },
+            {
+              "text": "이에요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person1"
+        },
+        {
+          "id": "d15_c3",
+          "hangul": "이름이 뭐예요?",
+          "roman": "ireumi mwoyeyo?",
+          "meaning_id": "namamu siapa?",
+          "contextCue": "📛",
+          "slots": [
+            {
+              "text": "이름이",
+              "slotType": "noun"
+            },
+            {
+              "text": "뭐예요?",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "question"
+        },
+        {
+          "id": "d15_c4",
+          "hangul": "만나서 반가워요",
+          "roman": "mannaseo bangawoyo",
+          "meaning_id": "senang bertemu denganmu",
+          "contextCue": "🤝",
+          "slots": [
+            {
+              "text": "만나서 반가워요",
+              "slotType": "fixed"
+            }
+          ],
+          "icon": "wave"
+        },
+        {
+          "id": "d15_c5",
+          "hangul": "제 친구예요",
+          "roman": "je chinguyeyo",
+          "meaning_id": "ini teman saya",
+          "contextCue": "👫",
+          "slots": [
+            {
+              "text": "제 친구",
+              "slotType": "noun"
+            },
+            {
+              "text": "예요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person2"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d15_q1",
+          "npc": "new_friend",
+          "npc_ko": "안녕하세요! 이름이 뭐예요?",
+          "npc_hint": "Halo! Namamu siapa?",
+          "situationTip": "Di acara kumpul bahasa, seseorang menanyakan namamu. Anggap namamu Sara.",
+          "options": [
+            {
+              "ko": "저는 사라예요.",
+              "roman": "jeoneun sarayeyo.",
+              "meaning_id": "Saya Sara.",
+              "correct": true,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "두 명이요.",
+              "roman": "du myeongiyo.",
+              "meaning_id": "Dua orang.",
+              "correct": false
+            },
+            {
+              "ko": "카드 돼요?",
+              "roman": "kadeu dwaeyo?",
+              "meaning_id": "Bisa pakai kartu?",
+              "correct": false
+            }
+          ],
+          "sceneKey": "wave"
+        },
+        {
+          "id": "d15_q2",
+          "npc": "new_friend",
+          "npc_ko": "저는 지훈이에요. 만나서 반가워요!",
+          "npc_hint": "Aku Jihun. Senang bertemu denganmu!",
+          "situationTip": "Jihun memperkenalkan diri. Balas dengan ramah.",
+          "options": [
+            {
+              "ko": "저도 만나서 반가워요!",
+              "roman": "jeodo mannaseo bangawoyo!",
+              "meaning_id": "Aku juga senang bertemu denganmu!",
+              "correct": true,
+              "intentIcon": "wave"
+            },
+            {
+              "ko": "맛있게 드세요.",
+              "roman": "masitge deuseyo.",
+              "meaning_id": "Selamat menikmati.",
+              "correct": false
+            },
+            {
+              "ko": "여기 세워 주세요.",
+              "roman": "yeogi sewo juseyo.",
+              "meaning_id": "Tolong berhenti di sini.",
+              "correct": false,
+              "intentIcon": "wait"
+            }
+          ],
+          "sceneKey": "wave"
+        },
+        {
+          "id": "d15_q3",
+          "npc": "restaurant_owner",
+          "npc_ko": "학생이에요? 학생은 할인돼요.",
+          "npc_hint": "Kamu pelajar? Pelajar dapat diskon.",
+          "situationTip": "Kamu memang pelajar dan ingin dapat diskon.",
+          "options": [
+            {
+              "ko": "네, 학생이에요.",
+              "roman": "ne, haksaengieyo.",
+              "meaning_id": "Ya, saya pelajar.",
+              "correct": true
+            },
+            {
+              "ko": "네, 한 개 주세요.",
+              "roman": "ne, han gae juseyo.",
+              "meaning_id": "Ya, minta satu.",
+              "correct": false
+            },
+            {
+              "ko": "아니요, 괜찮아요.",
+              "roman": "aniyo, gwaenchanayo.",
+              "meaning_id": "Tidak, tidak usah.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d15_q4",
+          "npc": "new_friend",
+          "npc_ko": "이 사람은 누구예요?",
+          "npc_hint": "Orang ini siapa?",
+          "situationTip": "Kamu datang bersama temanmu. Kenalkan dia.",
+          "options": [
+            {
+              "ko": "제 친구예요.",
+              "roman": "je chinguyeyo.",
+              "meaning_id": "Ini teman saya.",
+              "correct": true,
+              "intentIcon": "person2"
+            },
+            {
+              "ko": "화장실이에요.",
+              "roman": "hwajangsirieyo.",
+              "meaning_id": "Ini toilet.",
+              "correct": false
+            },
+            {
+              "ko": "삼 번 출구예요.",
+              "roman": "sam beon chulguyeyo.",
+              "meaning_id": "Pintu keluar nomor 3.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "person2"
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "title": "Asal: 인도네시아에서 왔어요",
+      "npc": "new_friend",
+      "grammarFormula": "[Negara/Kota] + 에서 왔어요 = Saya datang dari [Negara/Kota]",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d16_c1",
+          "hangul": "인도네시아에서 왔어요",
+          "roman": "indonesia-eseo wasseoyo",
+          "meaning_id": "saya datang dari Indonesia",
+          "contextCue": "🇮🇩",
+          "slots": [
+            {
+              "text": "인도네시아에서",
+              "slotType": "noun"
+            },
+            {
+              "text": "왔어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person1"
+        },
+        {
+          "id": "d16_c2",
+          "hangul": "자카르타에서 왔어요",
+          "roman": "jakareuta-eseo wasseoyo",
+          "meaning_id": "saya datang dari Jakarta",
+          "contextCue": "🏙️",
+          "slots": [
+            {
+              "text": "자카르타에서",
+              "slotType": "noun"
+            },
+            {
+              "text": "왔어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person1"
+        },
+        {
+          "id": "d16_c3",
+          "hangul": "어디에서 왔어요?",
+          "roman": "eodieseo wasseoyo?",
+          "meaning_id": "kamu datang dari mana?",
+          "contextCue": "🌏",
+          "slots": [
+            {
+              "text": "어디에서",
+              "slotType": "noun"
+            },
+            {
+              "text": "왔어요?",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "where"
+        },
+        {
+          "id": "d16_c4",
+          "hangul": "인도네시아 사람이에요",
+          "roman": "indonesia saramieyo",
+          "meaning_id": "saya orang Indonesia",
+          "contextCue": "🧑",
+          "slots": [
+            {
+              "text": "인도네시아 사람",
+              "slotType": "noun"
+            },
+            {
+              "text": "이에요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person1"
+        },
+        {
+          "id": "d16_c5",
+          "hangul": "한국은 처음이에요",
+          "roman": "hangugeun cheoeumieyo",
+          "meaning_id": "baru pertama kali ke Korea",
+          "contextCue": "✈️",
+          "slots": [
+            {
+              "text": "한국은",
+              "slotType": "noun"
+            },
+            {
+              "text": "처음이에요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "star"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d16_q1",
+          "npc": "new_friend",
+          "npc_ko": "어디에서 왔어요?",
+          "npc_hint": "Kamu dari mana?",
+          "situationTip": "Teman barumu penasaran kamu berasal dari negara mana.",
+          "options": [
+            {
+              "ko": "인도네시아에서 왔어요.",
+              "roman": "indonesia-eseo wasseoyo.",
+              "meaning_id": "Saya dari Indonesia.",
+              "correct": true,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "명동에 가고 싶어요.",
+              "roman": "myeongdong-e gago sipeoyo.",
+              "meaning_id": "Saya ingin pergi ke Myeongdong.",
+              "correct": false,
+              "intentIcon": "where"
+            },
+            {
+              "ko": "저는 학생이에요.",
+              "roman": "jeoneun haksaengieyo.",
+              "meaning_id": "Saya pelajar.",
+              "correct": false,
+              "intentIcon": "person1"
+            }
+          ]
+        },
+        {
+          "id": "d16_q2",
+          "npc": "store_clerk",
+          "npc_ko": "외국인이세요? 어느 나라 사람이에요?",
+          "npc_hint": "Anda orang asing? Orang negara mana?",
+          "situationTip": "Kasir minimarket bertanya kewarganegaraanmu untuk tax free.",
+          "options": [
+            {
+              "ko": "인도네시아 사람이에요.",
+              "roman": "indonesia saramieyo.",
+              "meaning_id": "Saya orang Indonesia.",
+              "correct": true,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "오천 원이에요.",
+              "roman": "ocheon wonieyo.",
+              "meaning_id": "Harganya 5.000 won.",
+              "correct": false
+            },
+            {
+              "ko": "봉투 주세요.",
+              "roman": "bongtu juseyo.",
+              "meaning_id": "Minta kantong belanja.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d16_q3",
+          "npc": "new_friend",
+          "npc_ko": "와! 인도네시아 어디에서 왔어요?",
+          "npc_hint": "Wah! Dari mana di Indonesia?",
+          "situationTip": "Temanmu ingin tahu kotamu. Kamu dari Jakarta.",
+          "options": [
+            {
+              "ko": "자카르타에서 왔어요.",
+              "roman": "jakareuta-eseo wasseoyo.",
+              "meaning_id": "Saya dari Jakarta.",
+              "correct": true,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "인도네시아 사람이에요.",
+              "roman": "indonesia saramieyo.",
+              "meaning_id": "Saya orang Indonesia.",
+              "correct": false,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "자카르타에 가고 싶어요.",
+              "roman": "jakareuta-e gago sipeoyo.",
+              "meaning_id": "Saya ingin pergi ke Jakarta.",
+              "correct": false,
+              "intentIcon": "where"
+            }
+          ]
+        },
+        {
+          "id": "d16_q4",
+          "npc": "new_friend",
+          "npc_ko": "한국은 처음이에요?",
+          "npc_hint": "Baru pertama kali ke Korea?",
+          "situationTip": "Ini memang kunjungan pertamamu ke Korea.",
+          "options": [
+            {
+              "ko": "네, 처음이에요.",
+              "roman": "ne, cheoeumieyo.",
+              "meaning_id": "Ya, ini pertama kali.",
+              "correct": true
+            },
+            {
+              "ko": "네, 한 잔 주세요.",
+              "roman": "ne, han jan juseyo.",
+              "meaning_id": "Ya, minta satu gelas.",
+              "correct": false
+            },
+            {
+              "ko": "아니요, 학생이에요.",
+              "roman": "aniyo, haksaengieyo.",
+              "meaning_id": "Tidak, saya pelajar.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "star"
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "title": "Pekerjaan: 대학생이에요",
+      "npc": "new_friend",
+      "grammarFormula": "저는 + [Pekerjaan] + 이에요/예요 · [Bidang] + 을/를 공부해요",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d17_c1",
+          "hangul": "대학생이에요",
+          "roman": "daehaksaengieyo",
+          "meaning_id": "saya mahasiswa",
+          "contextCue": "🎓",
+          "slots": [
+            {
+              "text": "대학생",
+              "slotType": "noun"
+            },
+            {
+              "text": "이에요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person1"
+        },
+        {
+          "id": "d17_c2",
+          "hangul": "회사원이에요",
+          "roman": "hoesawonieyo",
+          "meaning_id": "saya karyawan kantor",
+          "contextCue": "💼",
+          "slots": [
+            {
+              "text": "회사원",
+              "slotType": "noun"
+            },
+            {
+              "text": "이에요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person1"
+        },
+        {
+          "id": "d17_c3",
+          "hangul": "디자이너예요",
+          "roman": "dijaineoyeyo",
+          "meaning_id": "saya desainer",
+          "contextCue": "🎨",
+          "slots": [
+            {
+              "text": "디자이너",
+              "slotType": "noun"
+            },
+            {
+              "text": "예요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person1"
+        },
+        {
+          "id": "d17_c4",
+          "hangul": "무슨 일 하세요?",
+          "roman": "museun il haseyo?",
+          "meaning_id": "pekerjaanmu apa?",
+          "contextCue": "❓",
+          "slots": [
+            {
+              "text": "무슨 일",
+              "slotType": "noun"
+            },
+            {
+              "text": "하세요?",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "question"
+        },
+        {
+          "id": "d17_c5",
+          "hangul": "한국어를 공부해요",
+          "roman": "hangugeoreul gongbuhaeyo",
+          "meaning_id": "saya belajar bahasa Korea",
+          "contextCue": "📖",
+          "slots": [
+            {
+              "text": "한국어를",
+              "slotType": "noun"
+            },
+            {
+              "text": "공부해요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "menu"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d17_q1",
+          "npc": "new_friend",
+          "npc_ko": "무슨 일 하세요?",
+          "npc_hint": "Kerjanya apa?",
+          "situationTip": "Kamu masih kuliah.",
+          "options": [
+            {
+              "ko": "저는 대학생이에요.",
+              "roman": "jeoneun daehaksaengieyo.",
+              "meaning_id": "Saya mahasiswa.",
+              "correct": true,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "인도네시아에서 왔어요.",
+              "roman": "indonesia-eseo wasseoyo.",
+              "meaning_id": "Saya dari Indonesia.",
+              "correct": false,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "쭉 직진하세요.",
+              "roman": "jjuk jikjinhaseyo.",
+              "meaning_id": "Jalan lurus terus.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d17_q2",
+          "npc": "new_friend",
+          "npc_ko": "무슨 공부해요?",
+          "npc_hint": "Belajar apa?",
+          "situationTip": "Kamu datang ke Seoul untuk belajar bahasa Korea.",
+          "options": [
+            {
+              "ko": "한국어를 공부해요.",
+              "roman": "hangugeoreul gongbuhaeyo.",
+              "meaning_id": "Saya belajar bahasa Korea.",
+              "correct": true,
+              "intentIcon": "menu"
+            },
+            {
+              "ko": "회사원이에요.",
+              "roman": "hoesawonieyo.",
+              "meaning_id": "Saya karyawan kantor.",
+              "correct": false,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "두 개 주세요.",
+              "roman": "du gae juseyo.",
+              "meaning_id": "Minta dua buah.",
+              "correct": false,
+              "intentIcon": "point"
+            }
+          ]
+        },
+        {
+          "id": "d17_q3",
+          "npc": "barista",
+          "npc_ko": "학생이에요? 아니면 일해요?",
+          "npc_hint": "Kamu pelajar? Atau kerja?",
+          "situationTip": "Barista langganan mengajak ngobrol. Kamu bekerja sebagai desainer.",
+          "options": [
+            {
+              "ko": "디자이너예요.",
+              "roman": "dijaineoyeyo.",
+              "meaning_id": "Saya desainer.",
+              "correct": true,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "대학생이에요.",
+              "roman": "daehaksaengieyo.",
+              "meaning_id": "Saya mahasiswa.",
+              "correct": false,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "아이스 아메리카노 주세요.",
+              "roman": "aiseu amerikano juseyo.",
+              "meaning_id": "Minta es americano.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d17_q4",
+          "npc": "new_friend",
+          "npc_ko": "저는 회사원이에요.",
+          "npc_hint": "Aku karyawan kantor.",
+          "situationTip": "Temanmu bercerita soal pekerjaannya. Tanggapi dengan tertarik.",
+          "options": [
+            {
+              "ko": "아, 그래요?",
+              "roman": "a, geuraeyo?",
+              "meaning_id": "Oh, begitu ya?",
+              "correct": true
+            },
+            {
+              "ko": "여기 세워 주세요.",
+              "roman": "yeogi sewo juseyo.",
+              "meaning_id": "Tolong berhenti di sini.",
+              "correct": false,
+              "intentIcon": "wait"
+            },
+            {
+              "ko": "계산해 주세요.",
+              "roman": "gyesanhae juseyo.",
+              "meaning_id": "Tolong hitung tagihannya.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "person1"
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "title": "Suka & Tidak Suka: 좋아해요 / 싫어해요",
+      "npc": "new_friend",
+      "grammarFormula": "[Benda] + 을/를 + 좋아해요 / 싫어해요 = Saya suka / tidak suka [Benda]",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d18_c1",
+          "hangul": "커피를 좋아해요",
+          "roman": "keopireul joahaeyo",
+          "meaning_id": "saya suka kopi",
+          "contextCue": "☕",
+          "slots": [
+            {
+              "text": "커피를",
+              "slotType": "noun"
+            },
+            {
+              "text": "좋아해요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "latte"
+        },
+        {
+          "id": "d18_c2",
+          "hangul": "매운 음식을 좋아해요",
+          "roman": "maeun eumsigeul joahaeyo",
+          "meaning_id": "saya suka makanan pedas",
+          "contextCue": "🌶️",
+          "slots": [
+            {
+              "text": "매운 음식을",
+              "slotType": "noun"
+            },
+            {
+              "text": "좋아해요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "spicy"
+        },
+        {
+          "id": "d18_c3",
+          "hangul": "추운 날씨를 싫어해요",
+          "roman": "chuun nalssireul sireohaeyo",
+          "meaning_id": "saya tidak suka cuaca dingin",
+          "contextCue": "🥶",
+          "slots": [
+            {
+              "text": "추운 날씨를",
+              "slotType": "noun"
+            },
+            {
+              "text": "싫어해요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "no"
+        },
+        {
+          "id": "d18_c4",
+          "hangul": "뭐 좋아해요?",
+          "roman": "mwo joahaeyo?",
+          "meaning_id": "kamu suka apa?",
+          "contextCue": "💭",
+          "slots": [
+            {
+              "text": "뭐",
+              "slotType": "noun"
+            },
+            {
+              "text": "좋아해요?",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "question"
+        },
+        {
+          "id": "d18_c5",
+          "hangul": "저도 좋아해요",
+          "roman": "jeodo joahaeyo",
+          "meaning_id": "aku juga suka",
+          "contextCue": "💖",
+          "slots": [
+            {
+              "text": "저도",
+              "slotType": "noun"
+            },
+            {
+              "text": "좋아해요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "star"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d18_q1",
+          "npc": "new_friend",
+          "npc_ko": "커피 좋아해요?",
+          "npc_hint": "Suka kopi?",
+          "situationTip": "Kamu pencinta kopi. Temanmu sedang mengajak ngobrol, bukan menawarkan pesanan.",
+          "options": [
+            {
+              "ko": "네, 커피를 좋아해요.",
+              "roman": "ne, keopireul joahaeyo.",
+              "meaning_id": "Ya, saya suka kopi.",
+              "correct": true
+            },
+            {
+              "ko": "커피 한 잔 주세요.",
+              "roman": "keopi han jan juseyo.",
+              "meaning_id": "Minta satu gelas kopi.",
+              "correct": false
+            },
+            {
+              "ko": "커피예요.",
+              "roman": "keopiyeyo.",
+              "meaning_id": "Ini kopi.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "latte"
+        },
+        {
+          "id": "d18_q2",
+          "npc": "restaurant_owner",
+          "npc_ko": "매운 음식 괜찮아요?",
+          "npc_hint": "Makanan pedas tidak apa-apa?",
+          "situationTip": "Kamu suka sekali makanan pedas.",
+          "options": [
+            {
+              "ko": "네, 매운 음식을 좋아해요.",
+              "roman": "ne, maeun eumsigeul joahaeyo.",
+              "meaning_id": "Ya, saya suka makanan pedas.",
+              "correct": true
+            },
+            {
+              "ko": "안 맵게 해 주세요.",
+              "roman": "an maepge hae juseyo.",
+              "meaning_id": "Tolong dibuat tidak pedas.",
+              "correct": false
+            },
+            {
+              "ko": "물 주세요.",
+              "roman": "mul juseyo.",
+              "meaning_id": "Minta air.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "spicy"
+        },
+        {
+          "id": "d18_q3",
+          "npc": "new_friend",
+          "npc_ko": "겨울 좋아해요?",
+          "npc_hint": "Suka musim dingin?",
+          "situationTip": "Kamu dari negara tropis dan tidak suka cuaca dingin.",
+          "options": [
+            {
+              "ko": "아니요, 추운 날씨를 싫어해요.",
+              "roman": "aniyo, chuun nalssireul sireohaeyo.",
+              "meaning_id": "Tidak, saya tidak suka cuaca dingin.",
+              "correct": true
+            },
+            {
+              "ko": "네, 좋아해요.",
+              "roman": "ne, joahaeyo.",
+              "meaning_id": "Ya, saya suka.",
+              "correct": false
+            },
+            {
+              "ko": "겨울에 가고 싶어요.",
+              "roman": "gyeoure gago sipeoyo.",
+              "meaning_id": "Saya ingin pergi di musim dingin.",
+              "correct": false,
+              "intentIcon": "where"
+            }
+          ]
+        },
+        {
+          "id": "d18_q4",
+          "npc": "new_friend",
+          "npc_ko": "저는 K팝 정말 좋아해요!",
+          "npc_hint": "Aku suka banget K-pop!",
+          "situationTip": "Kamu juga penggemar K-pop.",
+          "options": [
+            {
+              "ko": "저도 좋아해요!",
+              "roman": "jeodo joahaeyo!",
+              "meaning_id": "Aku juga suka!",
+              "correct": true,
+              "intentIcon": "star"
+            },
+            {
+              "ko": "저도 학생이에요!",
+              "roman": "jeodo haksaengieyo!",
+              "meaning_id": "Aku juga pelajar!",
+              "correct": false,
+              "intentIcon": "person1"
+            },
+            {
+              "ko": "길을 잃었어요.",
+              "roman": "gireul ireosseoyo.",
+              "meaning_id": "Saya tersesat.",
+              "correct": false,
+              "intentIcon": "where"
+            }
+          ],
+          "sceneKey": "star"
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "title": "Bisa / Tidak Bisa: -(으)ㄹ 수 있어요 / 없어요",
+      "npc": "new_friend",
+      "grammarFormula": "[Kata kerja] + (으)ㄹ 수 있어요 / 없어요 = Bisa / tidak bisa [Kata kerja]",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d19_c1",
+          "hangul": "한국어 할 수 있어요",
+          "roman": "hangugeo hal su isseoyo",
+          "meaning_id": "saya bisa bahasa Korea",
+          "contextCue": "🗣️",
+          "slots": [
+            {
+              "text": "한국어",
+              "slotType": "noun"
+            },
+            {
+              "text": "할 수 있어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "talk"
+        },
+        {
+          "id": "d19_c2",
+          "hangul": "조금 할 수 있어요",
+          "roman": "jogeum hal su isseoyo",
+          "meaning_id": "saya bisa sedikit",
+          "contextCue": "🤏",
+          "slots": [
+            {
+              "text": "조금",
+              "slotType": "noun"
+            },
+            {
+              "text": "할 수 있어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "yes"
+        },
+        {
+          "id": "d19_c3",
+          "hangul": "매운 거 먹을 수 없어요",
+          "roman": "maeun geo meogeul su eopseoyo",
+          "meaning_id": "saya tidak bisa makan yang pedas",
+          "contextCue": "🚫",
+          "slots": [
+            {
+              "text": "매운 거",
+              "slotType": "noun"
+            },
+            {
+              "text": "먹을 수 없어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "no_spicy"
+        },
+        {
+          "id": "d19_c4",
+          "hangul": "운전할 수 없어요",
+          "roman": "unjeonhal su eopseoyo",
+          "meaning_id": "saya tidak bisa menyetir",
+          "contextCue": "🚗",
+          "slots": [
+            {
+              "text": "운전",
+              "slotType": "noun"
+            },
+            {
+              "text": "할 수 없어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "no"
+        },
+        {
+          "id": "d19_c5",
+          "hangul": "수영할 수 있어요?",
+          "roman": "suyeonghal su isseoyo?",
+          "meaning_id": "kamu bisa berenang?",
+          "contextCue": "🏊",
+          "slots": [
+            {
+              "text": "수영",
+              "slotType": "noun"
+            },
+            {
+              "text": "할 수 있어요?",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "question"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d19_q1",
+          "npc": "new_friend",
+          "npc_ko": "한국어 할 수 있어요?",
+          "npc_hint": "Kamu bisa bahasa Korea?",
+          "situationTip": "Kamu baru belajar, jadi bisa sedikit saja.",
+          "options": [
+            {
+              "ko": "네, 조금 할 수 있어요.",
+              "roman": "ne, jogeum hal su isseoyo.",
+              "meaning_id": "Ya, saya bisa sedikit.",
+              "correct": true
+            },
+            {
+              "ko": "한국어를 좋아해요.",
+              "roman": "hangugeoreul joahaeyo.",
+              "meaning_id": "Saya suka bahasa Korea.",
+              "correct": false,
+              "intentIcon": "star"
+            },
+            {
+              "ko": "인도네시아에서 왔어요.",
+              "roman": "indonesia-eseo wasseoyo.",
+              "meaning_id": "Saya dari Indonesia.",
+              "correct": false,
+              "intentIcon": "person1"
+            }
+          ]
+        },
+        {
+          "id": "d19_q2",
+          "npc": "restaurant_owner",
+          "npc_ko": "이거 좀 매워요. 괜찮아요?",
+          "npc_hint": "Ini agak pedas. Tidak apa-apa?",
+          "situationTip": "Kamu sama sekali tidak bisa makan pedas.",
+          "options": [
+            {
+              "ko": "아니요, 매운 거 먹을 수 없어요.",
+              "roman": "aniyo, maeun geo meogeul su eopseoyo.",
+              "meaning_id": "Tidak, saya tidak bisa makan yang pedas.",
+              "correct": true
+            },
+            {
+              "ko": "네, 매운 음식을 좋아해요.",
+              "roman": "ne, maeun eumsigeul joahaeyo.",
+              "meaning_id": "Ya, saya suka makanan pedas.",
+              "correct": false
+            },
+            {
+              "ko": "계산해 주세요.",
+              "roman": "gyesanhae juseyo.",
+              "meaning_id": "Tolong hitung tagihannya.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "spicy"
+        },
+        {
+          "id": "d19_q3",
+          "npc": "new_friend",
+          "npc_ko": "내일 차 빌려서 가요. 운전할 수 있어요?",
+          "npc_hint": "Besok kita sewa mobil. Kamu bisa menyetir?",
+          "situationTip": "Kamu belum punya SIM dan tidak bisa menyetir.",
+          "options": [
+            {
+              "ko": "아니요, 운전할 수 없어요.",
+              "roman": "aniyo, unjeonhal su eopseoyo.",
+              "meaning_id": "Tidak, saya tidak bisa menyetir.",
+              "correct": true
+            },
+            {
+              "ko": "네, 같이 가요.",
+              "roman": "ne, gachi gayo.",
+              "meaning_id": "Ya, ayo pergi bareng.",
+              "correct": false
+            },
+            {
+              "ko": "삼 번 출구예요.",
+              "roman": "sam beon chulguyeyo.",
+              "meaning_id": "Pintu keluar nomor 3.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d19_q4",
+          "npc": "new_friend",
+          "npc_ko": "수영할 수 있어요?",
+          "npc_hint": "Kamu bisa berenang?",
+          "situationTip": "Temanmu mengajak ke kolam renang. Kamu jago berenang.",
+          "options": [
+            {
+              "ko": "네, 수영할 수 있어요!",
+              "roman": "ne, suyeonghal su isseoyo!",
+              "meaning_id": "Ya, saya bisa berenang!",
+              "correct": true
+            },
+            {
+              "ko": "아니요, 운전할 수 없어요.",
+              "roman": "aniyo, unjeonhal su eopseoyo.",
+              "meaning_id": "Tidak, saya tidak bisa menyetir.",
+              "correct": false
+            },
+            {
+              "ko": "수영장 어디예요?",
+              "roman": "suyeongjang eodiyeyo?",
+              "meaning_id": "Kolam renangnya di mana?",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "title": "Kemarin: -었/았/했어요 & Basa-basi",
+      "npc": "new_friend",
+      "grammarFormula": "[Kata kerja] + 았/었/했어요 = sudah / tadi [Kata kerja]",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d20_c1",
+          "hangul": "밥 먹었어요?",
+          "roman": "bap meogeosseoyo?",
+          "meaning_id": "sudah makan?",
+          "contextCue": "🍚",
+          "slots": [
+            {
+              "text": "밥",
+              "slotType": "noun"
+            },
+            {
+              "text": "먹었어요?",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "bowl"
+        },
+        {
+          "id": "d20_c2",
+          "hangul": "네, 먹었어요",
+          "roman": "ne, meogeosseoyo",
+          "meaning_id": "ya, sudah makan",
+          "contextCue": "😋",
+          "slots": [
+            {
+              "text": "네",
+              "slotType": "fixed"
+            },
+            {
+              "text": "먹었어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "empty_bowl"
+        },
+        {
+          "id": "d20_c3",
+          "hangul": "주말에 뭐 했어요?",
+          "roman": "jumare mwo haesseoyo?",
+          "meaning_id": "akhir pekan ngapain?",
+          "contextCue": "📅",
+          "slots": [
+            {
+              "text": "주말에",
+              "slotType": "noun"
+            },
+            {
+              "text": "뭐 했어요?",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "question"
+        },
+        {
+          "id": "d20_c4",
+          "hangul": "친구를 만났어요",
+          "roman": "chingureul mannasseoyo",
+          "meaning_id": "saya bertemu teman",
+          "contextCue": "👫",
+          "slots": [
+            {
+              "text": "친구를",
+              "slotType": "noun"
+            },
+            {
+              "text": "만났어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "person2"
+        },
+        {
+          "id": "d20_c5",
+          "hangul": "집에서 쉬었어요",
+          "roman": "jibeseo swieosseoyo",
+          "meaning_id": "saya istirahat di rumah",
+          "contextCue": "🛋️",
+          "slots": [
+            {
+              "text": "집에서",
+              "slotType": "noun"
+            },
+            {
+              "text": "쉬었어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "seat"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d20_q1",
+          "npc": "new_friend",
+          "npc_ko": "밥 먹었어요?",
+          "npc_hint": "Sudah makan?",
+          "situationTip": "Di Korea ini sapaan basa-basi. Kamu memang sudah makan siang.",
+          "options": [
+            {
+              "ko": "네, 먹었어요!",
+              "roman": "ne, meogeosseoyo!",
+              "meaning_id": "Ya, sudah makan!",
+              "correct": true
+            },
+            {
+              "ko": "잘 먹겠습니다.",
+              "roman": "jal meokgetseumnida.",
+              "meaning_id": "Selamat makan (sebelum makan).",
+              "correct": false
+            },
+            {
+              "ko": "밥 주세요.",
+              "roman": "bap juseyo.",
+              "meaning_id": "Minta nasi.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "empty_bowl"
+        },
+        {
+          "id": "d20_q2",
+          "npc": "new_friend",
+          "npc_ko": "주말에 뭐 했어요?",
+          "npc_hint": "Akhir pekan ngapain?",
+          "situationTip": "Akhir pekan lalu kamu bertemu teman.",
+          "options": [
+            {
+              "ko": "친구를 만났어요.",
+              "roman": "chingureul mannasseoyo.",
+              "meaning_id": "Saya bertemu teman.",
+              "correct": true,
+              "intentIcon": "person2"
+            },
+            {
+              "ko": "친구를 만나고 싶어요.",
+              "roman": "chingureul mannago sipeoyo.",
+              "meaning_id": "Saya ingin bertemu teman.",
+              "correct": false,
+              "intentIcon": "person2"
+            },
+            {
+              "ko": "제 친구예요.",
+              "roman": "je chinguyeyo.",
+              "meaning_id": "Ini teman saya.",
+              "correct": false,
+              "intentIcon": "person2"
+            }
+          ],
+          "sceneKey": "person2"
+        },
+        {
+          "id": "d20_q3",
+          "npc": "barista",
+          "npc_ko": "어제 뭐 했어요?",
+          "npc_hint": "Kemarin ngapain?",
+          "situationTip": "Barista langganan menyapa. Kemarin kamu cuma istirahat di rumah.",
+          "options": [
+            {
+              "ko": "집에서 쉬었어요.",
+              "roman": "jibeseo swieosseoyo.",
+              "meaning_id": "Saya istirahat di rumah.",
+              "correct": true,
+              "intentIcon": "seat"
+            },
+            {
+              "ko": "집에 가고 싶어요.",
+              "roman": "jibe gago sipeoyo.",
+              "meaning_id": "Saya ingin pulang.",
+              "correct": false,
+              "intentIcon": "where"
+            },
+            {
+              "ko": "집이에요.",
+              "roman": "jibieyo.",
+              "meaning_id": "Ini rumah.",
+              "correct": false,
+              "intentIcon": "direction"
+            }
+          ],
+          "sceneKey": "seat"
+        },
+        {
+          "id": "d20_q4",
+          "npc": "new_friend",
+          "npc_ko": "어제 한강에 갔어요? 어땠어요?",
+          "npc_hint": "Kemarin ke Sungai Han? Bagaimana?",
+          "situationTip": "Kemarin kamu ke Sungai Han dan senang sekali.",
+          "options": [
+            {
+              "ko": "네, 정말 좋았어요!",
+              "roman": "ne, jeongmal joasseoyo!",
+              "meaning_id": "Ya, seru banget!",
+              "correct": true
+            },
+            {
+              "ko": "한강에 가고 싶어요.",
+              "roman": "hangange gago sipeoyo.",
+              "meaning_id": "Saya ingin pergi ke Sungai Han.",
+              "correct": false,
+              "intentIcon": "where"
+            },
+            {
+              "ko": "한강 어디예요?",
+              "roman": "hangang eodiyeyo?",
+              "meaning_id": "Sungai Han di mana?",
+              "correct": false
+            }
+          ],
+          "sceneKey": "star"
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "title": "Kalimat Penyelamat",
+      "npc": "station_staff",
+      "grammarFormula": "[Cara] + 말해 주세요 = Tolong bicara [Cara] · 이해했어요 / 모르겠어요",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d21_c1",
+          "hangul": "천천히 말해 주세요",
+          "roman": "cheoncheonhi malhae juseyo",
+          "meaning_id": "tolong bicara pelan-pelan",
+          "contextCue": "🐢",
+          "slots": [
+            {
+              "text": "천천히",
+              "slotType": "noun"
+            },
+            {
+              "text": "말해 주세요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "wait"
+        },
+        {
+          "id": "d21_c2",
+          "hangul": "다시 말해 주세요",
+          "roman": "dasi malhae juseyo",
+          "meaning_id": "tolong ulangi",
+          "contextCue": "🔁",
+          "slots": [
+            {
+              "text": "다시",
+              "slotType": "noun"
+            },
+            {
+              "text": "말해 주세요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "one_more"
+        },
+        {
+          "id": "d21_c3",
+          "hangul": "이해했어요",
+          "roman": "ihaehaesseoyo",
+          "meaning_id": "saya paham",
+          "contextCue": "💡",
+          "slots": [
+            {
+              "text": "이해했어요",
+              "slotType": "fixed"
+            }
+          ],
+          "icon": "yes"
+        },
+        {
+          "id": "d21_c4",
+          "hangul": "모르겠어요",
+          "roman": "moreugesseoyo",
+          "meaning_id": "saya tidak tahu / tidak paham",
+          "contextCue": "🤷",
+          "slots": [
+            {
+              "text": "모르겠어요",
+              "slotType": "fixed"
+            }
+          ],
+          "icon": "question"
+        },
+        {
+          "id": "d21_c5",
+          "hangul": "한국어를 잘 못해요",
+          "roman": "hangugeoreul jal motaeyo",
+          "meaning_id": "bahasa Korea saya belum lancar",
+          "contextCue": "😅",
+          "slots": [
+            {
+              "text": "한국어를",
+              "slotType": "noun"
+            },
+            {
+              "text": "잘 못해요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "sorry"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d21_q1",
+          "npc": "station_staff",
+          "npc_ko": "이 번 출구로 나가셔서 쭉 가시다가 오른쪽으로 가세요.",
+          "npc_hint": "Keluar lewat pintu 2, jalan lurus, lalu ke kanan.",
+          "situationTip": "Petugas bicara sangat cepat dan kamu belum menangkap arahnya.",
+          "options": [
+            {
+              "ko": "천천히 말해 주세요.",
+              "roman": "cheoncheonhi malhae juseyo.",
+              "meaning_id": "Tolong bicara pelan-pelan.",
+              "correct": true,
+              "intentIcon": "wait"
+            },
+            {
+              "ko": "이해했어요.",
+              "roman": "ihaehaesseoyo.",
+              "meaning_id": "Saya paham.",
+              "correct": false,
+              "intentIcon": "yes"
+            },
+            {
+              "ko": "내릴게요.",
+              "roman": "naerilgeyo.",
+              "meaning_id": "Saya mau turun.",
+              "correct": false,
+              "intentIcon": "exit"
+            }
+          ],
+          "sceneKey": "direction"
+        },
+        {
+          "id": "d21_q2",
+          "npc": "store_clerk",
+          "npc_ko": "포인트 카드 있으세요?",
+          "npc_hint": "Punya kartu poin?",
+          "situationTip": "Suara kasir pelan dan kamu tidak mendengar jelas.",
+          "options": [
+            {
+              "ko": "죄송해요, 다시 말해 주세요.",
+              "roman": "joesonghaeyo, dasi malhae juseyo.",
+              "meaning_id": "Maaf, tolong ulangi.",
+              "correct": true,
+              "intentIcon": "one_more"
+            },
+            {
+              "ko": "네, 학생이에요.",
+              "roman": "ne, haksaengieyo.",
+              "meaning_id": "Ya, saya pelajar.",
+              "correct": false
+            },
+            {
+              "ko": "커피를 좋아해요.",
+              "roman": "keopireul joahaeyo.",
+              "meaning_id": "Saya suka kopi.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "card"
+        },
+        {
+          "id": "d21_q3",
+          "npc": "new_friend",
+          "npc_ko": "내일 열 시에 삼 번 출구에서 만나요. 알겠죠?",
+          "npc_hint": "Besok jam 10 ketemu di pintu keluar 3. Oke?",
+          "situationTip": "Kamu sudah paham waktu dan tempat janjiannya.",
+          "options": [
+            {
+              "ko": "네, 이해했어요!",
+              "roman": "ne, ihaehaesseoyo!",
+              "meaning_id": "Ya, saya paham!",
+              "correct": true,
+              "intentIcon": "yes"
+            },
+            {
+              "ko": "모르겠어요.",
+              "roman": "moreugesseoyo.",
+              "meaning_id": "Saya tidak tahu.",
+              "correct": false,
+              "intentIcon": "question"
+            },
+            {
+              "ko": "어디에서 왔어요?",
+              "roman": "eodieseo wasseoyo?",
+              "meaning_id": "Kamu dari mana?",
+              "correct": false
+            }
+          ],
+          "sceneKey": "exit"
+        },
+        {
+          "id": "d21_q4",
+          "npc": "restaurant_owner",
+          "npc_ko": "이 음식 이름 알아요?",
+          "npc_hint": "Tahu nama makanan ini?",
+          "situationTip": "Kamu belum pernah melihat makanan itu dan tidak tahu namanya.",
+          "options": [
+            {
+              "ko": "아니요, 모르겠어요.",
+              "roman": "aniyo, moreugesseoyo.",
+              "meaning_id": "Tidak, saya tidak tahu.",
+              "correct": true,
+              "intentIcon": "question"
+            },
+            {
+              "ko": "네, 이해했어요.",
+              "roman": "ne, ihaehaesseoyo.",
+              "meaning_id": "Ya, saya paham.",
+              "correct": false,
+              "intentIcon": "yes"
+            },
+            {
+              "ko": "네, 먹을 수 있어요.",
+              "roman": "ne, meogeul su isseoyo.",
+              "meaning_id": "Ya, saya bisa makan.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "bowl"
+        }
+      ]
+    }
+  ]
+}

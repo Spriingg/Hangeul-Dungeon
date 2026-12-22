@@ -1,0 +1,102 @@
+{
+  "name": "Tempat 3: Transportasi & Arah (에 / 에서)",
+  "words": [
+    {
+      "id": "cl_p3_1",
+      "hangul": "지하철",
+      "roman": "jihacheol",
+      "meaning_id": "kereta bawah tanah (subway)",
+      "symbol": "🚇",
+      "example_ko": "지하철이 빨라요"
+    },
+    {
+      "id": "cl_p3_2",
+      "hangul": "버스",
+      "roman": "beoseu",
+      "meaning_id": "bus",
+      "symbol": "🚌",
+      "example_ko": "버스가 와요"
+    },
+    {
+      "id": "cl_p3_3",
+      "hangul": "역",
+      "roman": "yeok",
+      "meaning_id": "stasiun",
+      "symbol": "🚉",
+      "example_ko": "역이 가까워요"
+    },
+    {
+      "id": "cl_p3_4",
+      "hangul": "정류장",
+      "roman": "jeongnyujang",
+      "meaning_id": "halte",
+      "symbol": "🚏",
+      "example_ko": "정류장이 어디예요?"
+    },
+    {
+      "id": "cl_p3_5",
+      "hangul": "앞",
+      "roman": "ap",
+      "meaning_id": "depan",
+      "symbol": "⬆️",
+      "example_ko": "학교 앞이에요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_p3_b1",
+      "hangul": "가방이 문 앞에 있어요",
+      "roman": "gabangi mun ape isseoyo",
+      "meaning_id": "Tasnya ada di depan pintu.",
+      "words": [
+        "가방이",
+        "문",
+        "앞에",
+        "있어요"
+      ]
+    },
+    {
+      "id": "cl_p3_b2",
+      "hangul": "역 앞에서 만나요",
+      "roman": "yeok apeseo mannayo",
+      "meaning_id": "Kita bertemu di depan stasiun.",
+      "words": [
+        "역",
+        "앞에서",
+        "만나요"
+      ]
+    },
+    {
+      "id": "cl_p3_b3",
+      "hangul": "지하철에서 책을 읽어요",
+      "roman": "jihacheoreseo chaegeul ilgeoyo",
+      "meaning_id": "Saya membaca buku di subway.",
+      "words": [
+        "지하철에서",
+        "책을",
+        "읽어요"
+      ]
+    },
+    {
+      "id": "cl_p3_b4",
+      "hangul": "정류장에서 기다려요",
+      "roman": "jeongnyujang-eseo gidaryeoyo",
+      "meaning_id": "Saya menunggu di halte.",
+      "words": [
+        "정류장에서",
+        "기다려요"
+      ]
+    },
+    {
+      "id": "cl_p3_b5",
+      "hangul": "버스에 사람이 많아요",
+      "roman": "beoseue sarami manayo",
+      "meaning_id": "Di bus ada banyak orang.",
+      "words": [
+        "버스에",
+        "사람이",
+        "많아요"
+      ]
+    }
+  ]
+}

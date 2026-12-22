@@ -1,0 +1,105 @@
+{
+  "name": "Waktu 1: Harian (lampau & rencana)",
+  "words": [
+    {
+      "id": "cl_t1_1",
+      "hangul": "아침",
+      "roman": "achim",
+      "meaning_id": "pagi / sarapan",
+      "symbol": "🌅",
+      "example_ko": "아침 일곱 시"
+    },
+    {
+      "id": "cl_t1_2",
+      "hangul": "점심",
+      "roman": "jeomsim",
+      "meaning_id": "siang / makan siang",
+      "symbol": "🌞",
+      "example_ko": "점심 먹어요"
+    },
+    {
+      "id": "cl_t1_3",
+      "hangul": "저녁",
+      "roman": "jeonyeok",
+      "meaning_id": "sore-malam / makan malam",
+      "symbol": "🌆",
+      "example_ko": "저녁 시간"
+    },
+    {
+      "id": "cl_t1_4",
+      "hangul": "밤",
+      "roman": "bam",
+      "meaning_id": "malam",
+      "symbol": "🌙",
+      "example_ko": "밤이 길어요"
+    },
+    {
+      "id": "cl_t1_5",
+      "hangul": "지금",
+      "roman": "jigeum",
+      "meaning_id": "sekarang",
+      "symbol": "⏱️",
+      "example_ko": "지금 몇 시예요?"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_t1_b1",
+      "hangul": "아침에 빵을 먹었어요",
+      "roman": "achime ppangeul meogeosseoyo",
+      "meaning_id": "Tadi pagi saya makan roti.",
+      "words": [
+        "아침에",
+        "빵을",
+        "먹었어요"
+      ],
+      "sceneKey": "eat_bread"
+    },
+    {
+      "id": "cl_t1_b2",
+      "hangul": "점심에 친구를 만날 거예요",
+      "roman": "jeomsime chingureul mannal geoyeyo",
+      "meaning_id": "Siang nanti saya akan bertemu teman.",
+      "words": [
+        "점심에",
+        "친구를",
+        "만날",
+        "거예요"
+      ]
+    },
+    {
+      "id": "cl_t1_b3",
+      "hangul": "저녁에 영화를 봤어요",
+      "roman": "jeonyeoge yeonghwareul bwasseoyo",
+      "meaning_id": "Tadi malam saya menonton film.",
+      "words": [
+        "저녁에",
+        "영화를",
+        "봤어요"
+      ]
+    },
+    {
+      "id": "cl_t1_b4",
+      "hangul": "밤에 일찍 잘 거예요",
+      "roman": "bame iljjik jal geoyeyo",
+      "meaning_id": "Nanti malam saya akan tidur cepat.",
+      "words": [
+        "밤에",
+        "일찍",
+        "잘",
+        "거예요"
+      ]
+    },
+    {
+      "id": "cl_t1_b5",
+      "hangul": "지금 출발할 거예요",
+      "roman": "jigeum chulbalhal geoyeyo",
+      "meaning_id": "Saya akan berangkat sekarang.",
+      "words": [
+        "지금",
+        "출발할",
+        "거예요"
+      ]
+    }
+  ]
+}

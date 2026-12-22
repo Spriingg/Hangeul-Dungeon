@@ -1,0 +1,97 @@
+{
+  "name": "Kata Kerja 1: Gerak & Aktivitas",
+  "words": [
+    {
+      "id": "cl_v1_1",
+      "hangul": "가요",
+      "roman": "gayo",
+      "meaning_id": "pergi (가다)",
+      "symbol": "🚶",
+      "example_ko": "학교에 가요"
+    },
+    {
+      "id": "cl_v1_2",
+      "hangul": "와요",
+      "roman": "wayo",
+      "meaning_id": "datang (오다)",
+      "symbol": "👋",
+      "example_ko": "친구가 와요"
+    },
+    {
+      "id": "cl_v1_3",
+      "hangul": "걸어요",
+      "roman": "georeoyo",
+      "meaning_id": "berjalan kaki (걷다)",
+      "symbol": "👣",
+      "example_ko": "천천히 걸어요"
+    },
+    {
+      "id": "cl_v1_4",
+      "hangul": "뛰어요",
+      "roman": "ttwieoyo",
+      "meaning_id": "berlari (뛰다)",
+      "symbol": "🏃",
+      "example_ko": "빨리 뛰어요"
+    },
+    {
+      "id": "cl_v1_5",
+      "hangul": "앉아요",
+      "roman": "anjayo",
+      "meaning_id": "duduk (앉다)",
+      "symbol": "🪑",
+      "example_ko": "의자에 앉아요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_v1_b1",
+      "hangul": "집에 가요",
+      "roman": "jibe gayo",
+      "meaning_id": "Saya pulang ke rumah.",
+      "words": [
+        "집에",
+        "가요"
+      ]
+    },
+    {
+      "id": "cl_v1_b2",
+      "hangul": "친구가 와요",
+      "roman": "chinguga wayo",
+      "meaning_id": "Teman datang.",
+      "words": [
+        "친구가",
+        "와요"
+      ]
+    },
+    {
+      "id": "cl_v1_b3",
+      "hangul": "천천히 걸어요",
+      "roman": "cheoncheonhi georeoyo",
+      "meaning_id": "Saya berjalan pelan-pelan.",
+      "words": [
+        "천천히",
+        "걸어요"
+      ]
+    },
+    {
+      "id": "cl_v1_b4",
+      "hangul": "강아지가 뛰어요",
+      "roman": "gangajiga ttwieoyo",
+      "meaning_id": "Anak anjing berlari.",
+      "words": [
+        "강아지가",
+        "뛰어요"
+      ]
+    },
+    {
+      "id": "cl_v1_b5",
+      "hangul": "의자에 앉아요",
+      "roman": "uijae anjayo",
+      "meaning_id": "Saya duduk di kursi.",
+      "words": [
+        "의자에",
+        "앉아요"
+      ]
+    }
+  ]
+}

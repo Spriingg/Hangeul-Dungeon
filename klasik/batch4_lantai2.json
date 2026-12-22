@@ -1,0 +1,103 @@
+{
+  "name": "Waktu 2: Hari & Kalender (lampau & rencana)",
+  "words": [
+    {
+      "id": "cl_t2_1",
+      "hangul": "어제",
+      "roman": "eoje",
+      "meaning_id": "kemarin",
+      "symbol": "⏮️",
+      "example_ko": "어제 밤"
+    },
+    {
+      "id": "cl_t2_2",
+      "hangul": "오늘",
+      "roman": "oneul",
+      "meaning_id": "hari ini",
+      "symbol": "📍",
+      "example_ko": "오늘 날씨"
+    },
+    {
+      "id": "cl_t2_3",
+      "hangul": "내일",
+      "roman": "naeil",
+      "meaning_id": "besok",
+      "symbol": "⏭️",
+      "example_ko": "내일 봐요"
+    },
+    {
+      "id": "cl_t2_4",
+      "hangul": "주말",
+      "roman": "jumal",
+      "meaning_id": "akhir pekan",
+      "symbol": "🎉",
+      "example_ko": "주말 계획"
+    },
+    {
+      "id": "cl_t2_5",
+      "hangul": "생일",
+      "roman": "saengil",
+      "meaning_id": "ulang tahun",
+      "symbol": "🎂",
+      "example_ko": "생일 축하해요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_t2_b1",
+      "hangul": "어제 비가 왔어요",
+      "roman": "eoje biga wasseoyo",
+      "meaning_id": "Kemarin hujan.",
+      "words": [
+        "어제",
+        "비가",
+        "왔어요"
+      ]
+    },
+    {
+      "id": "cl_t2_b2",
+      "hangul": "오늘 시험을 봤어요",
+      "roman": "oneul siheomeul bwasseoyo",
+      "meaning_id": "Hari ini saya ikut ujian.",
+      "words": [
+        "오늘",
+        "시험을",
+        "봤어요"
+      ]
+    },
+    {
+      "id": "cl_t2_b3",
+      "hangul": "내일 부산에 갈 거예요",
+      "roman": "naeil busane gal geoyeyo",
+      "meaning_id": "Besok saya akan pergi ke Busan.",
+      "words": [
+        "내일",
+        "부산에",
+        "갈",
+        "거예요"
+      ]
+    },
+    {
+      "id": "cl_t2_b4",
+      "hangul": "주말에 쉴 거예요",
+      "roman": "jumare swil geoyeyo",
+      "meaning_id": "Akhir pekan nanti saya akan istirahat.",
+      "words": [
+        "주말에",
+        "쉴",
+        "거예요"
+      ]
+    },
+    {
+      "id": "cl_t2_b5",
+      "hangul": "생일에 케이크를 먹었어요",
+      "roman": "saengire keikeureul meogeosseoyo",
+      "meaning_id": "Saat ulang tahun, saya makan kue.",
+      "words": [
+        "생일에",
+        "케이크를",
+        "먹었어요"
+      ]
+    }
+  ]
+}

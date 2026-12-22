@@ -1,0 +1,98 @@
+{
+  "name": "Kata Kerja 3: Komunikasi & Belanja",
+  "words": [
+    {
+      "id": "cl_v3_1",
+      "hangul": "말해요",
+      "roman": "malhaeyo",
+      "meaning_id": "berbicara (말하다)",
+      "symbol": "💬",
+      "example_ko": "한국어로 말해요"
+    },
+    {
+      "id": "cl_v3_2",
+      "hangul": "들어요",
+      "roman": "deureoyo",
+      "meaning_id": "mendengar (듣다)",
+      "symbol": "🎧",
+      "example_ko": "음악을 들어요"
+    },
+    {
+      "id": "cl_v3_3",
+      "hangul": "사요",
+      "roman": "sayo",
+      "meaning_id": "membeli (사다)",
+      "symbol": "🛒",
+      "example_ko": "빵을 사요"
+    },
+    {
+      "id": "cl_v3_4",
+      "hangul": "줘요",
+      "roman": "jwoyo",
+      "meaning_id": "memberi (주다)",
+      "symbol": "🎁",
+      "example_ko": "선물을 줘요"
+    },
+    {
+      "id": "cl_v3_5",
+      "hangul": "전화해요",
+      "roman": "jeonhwahaeyo",
+      "meaning_id": "menelepon (전화하다)",
+      "symbol": "📞",
+      "example_ko": "친구에게 전화해요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_v3_b1",
+      "hangul": "천천히 말해요",
+      "roman": "cheoncheonhi malhaeyo",
+      "meaning_id": "Saya berbicara pelan-pelan.",
+      "words": [
+        "천천히",
+        "말해요"
+      ]
+    },
+    {
+      "id": "cl_v3_b2",
+      "hangul": "음악을 들어요",
+      "roman": "eumageul deureoyo",
+      "meaning_id": "Saya mendengarkan musik.",
+      "words": [
+        "음악을",
+        "들어요"
+      ]
+    },
+    {
+      "id": "cl_v3_b3",
+      "hangul": "사과를 사요",
+      "roman": "sagwareul sayo",
+      "meaning_id": "Saya membeli apel.",
+      "words": [
+        "사과를",
+        "사요"
+      ]
+    },
+    {
+      "id": "cl_v3_b4",
+      "hangul": "친구에게 책을 줘요",
+      "roman": "chinguege chaegeul jwoyo",
+      "meaning_id": "Saya memberi buku kepada teman.",
+      "words": [
+        "친구에게",
+        "책을",
+        "줘요"
+      ]
+    },
+    {
+      "id": "cl_v3_b5",
+      "hangul": "엄마에게 전화해요",
+      "roman": "eommaege jeonhwahaeyo",
+      "meaning_id": "Saya menelepon ibu.",
+      "words": [
+        "엄마에게",
+        "전화해요"
+      ]
+    }
+  ]
+}

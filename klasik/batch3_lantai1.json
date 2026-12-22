@@ -1,0 +1,99 @@
+{
+  "name": "Tempat 1: Kota (에 / 에서)",
+  "words": [
+    {
+      "id": "cl_p1_1",
+      "hangul": "학교",
+      "roman": "hakgyo",
+      "meaning_id": "sekolah",
+      "symbol": "🏫",
+      "example_ko": "학교 앞이에요"
+    },
+    {
+      "id": "cl_p1_2",
+      "hangul": "병원",
+      "roman": "byeongwon",
+      "meaning_id": "rumah sakit",
+      "symbol": "🏥",
+      "example_ko": "병원이 멀어요"
+    },
+    {
+      "id": "cl_p1_3",
+      "hangul": "식당",
+      "roman": "sikdang",
+      "meaning_id": "restoran / rumah makan",
+      "symbol": "🍜",
+      "example_ko": "식당이 커요"
+    },
+    {
+      "id": "cl_p1_4",
+      "hangul": "공원",
+      "roman": "gongwon",
+      "meaning_id": "taman",
+      "symbol": "🌳",
+      "example_ko": "공원이 넓어요"
+    },
+    {
+      "id": "cl_p1_5",
+      "hangul": "은행",
+      "roman": "eunhaeng",
+      "meaning_id": "bank",
+      "symbol": "🏦",
+      "example_ko": "은행이 가까워요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_p1_b1",
+      "hangul": "학교에 가요",
+      "roman": "hakgyoe gayo",
+      "meaning_id": "Saya pergi ke sekolah.",
+      "words": [
+        "학교에",
+        "가요"
+      ]
+    },
+    {
+      "id": "cl_p1_b2",
+      "hangul": "식당에서 밥을 먹어요",
+      "roman": "sikdang-eseo babeul meogeoyo",
+      "meaning_id": "Saya makan nasi di restoran.",
+      "words": [
+        "식당에서",
+        "밥을",
+        "먹어요"
+      ],
+      "sceneKey": "eat_rice"
+    },
+    {
+      "id": "cl_p1_b3",
+      "hangul": "공원에서 걸어요",
+      "roman": "gongwoneseo georeoyo",
+      "meaning_id": "Saya jalan kaki di taman.",
+      "words": [
+        "공원에서",
+        "걸어요"
+      ]
+    },
+    {
+      "id": "cl_p1_b4",
+      "hangul": "병원에 있어요",
+      "roman": "byeongwone isseoyo",
+      "meaning_id": "Saya ada di rumah sakit.",
+      "words": [
+        "병원에",
+        "있어요"
+      ]
+    },
+    {
+      "id": "cl_p1_b5",
+      "hangul": "은행에서 일해요",
+      "roman": "eunhaeng-eseo ilhaeyo",
+      "meaning_id": "Saya bekerja di bank.",
+      "words": [
+        "은행에서",
+        "일해요"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1499 @@
+{
+  "type": "survival_pack",
+  "week": 2,
+  "title": "Minggu 2: Transit, Arah & Dual Angka",
+  "days": [
+    {
+      "day": 8,
+      "title": "Di Mana? Pola 어디예요?",
+      "npc": "station_staff",
+      "grammarFormula": "[Tempat] + 어디예요? = [Tempat] di mana?",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d8_c1",
+          "hangul": "지하철역 어디예요?",
+          "roman": "jihacheollyeok eodiyeyo?",
+          "meaning_id": "stasiun subway di mana?",
+          "contextCue": "🚇",
+          "slots": [
+            {
+              "text": "지하철역",
+              "slotType": "noun"
+            },
+            {
+              "text": "어디예요?",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d8_c2",
+          "hangul": "화장실 어디예요?",
+          "roman": "hwajangsil eodiyeyo?",
+          "meaning_id": "toilet di mana?",
+          "contextCue": "🚻",
+          "slots": [
+            {
+              "text": "화장실",
+              "slotType": "noun"
+            },
+            {
+              "text": "어디예요?",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d8_c3",
+          "hangul": "편의점 어디예요?",
+          "roman": "pyeonuijeom eodiyeyo?",
+          "meaning_id": "minimarket di mana?",
+          "contextCue": "🏪",
+          "slots": [
+            {
+              "text": "편의점",
+              "slotType": "noun"
+            },
+            {
+              "text": "어디예요?",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d8_c4",
+          "hangul": "여기예요",
+          "roman": "yeogiyeyo",
+          "meaning_id": "di sini",
+          "contextCue": "📍",
+          "slots": [
+            {
+              "text": "여기",
+              "slotType": "noun"
+            },
+            {
+              "text": "예요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "direction"
+        },
+        {
+          "id": "d8_c5",
+          "hangul": "저쪽이에요",
+          "roman": "jeojjogieyo",
+          "meaning_id": "di sebelah sana",
+          "contextCue": "👉",
+          "slots": [
+            {
+              "text": "저쪽",
+              "slotType": "noun"
+            },
+            {
+              "text": "이에요",
+              "slotType": "pattern"
+            }
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d8_q1",
+          "npc": "station_staff",
+          "npc_ko": "어디 가세요?",
+          "npc_hint": "Mau ke mana?",
+          "situationTip": "Kamu baru keluar dari hotel dan sedang mencari stasiun subway.",
+          "options": [
+            {
+              "ko": "지하철역 어디예요?",
+              "roman": "jihacheollyeok eodiyeyo?",
+              "meaning_id": "Stasiun subway di mana?",
+              "correct": true
+            },
+            {
+              "ko": "영수증 주세요.",
+              "roman": "yeongsujeung juseyo.",
+              "meaning_id": "Minta struk.",
+              "correct": false
+            },
+            {
+              "ko": "맛있게 드세요.",
+              "roman": "masitge deuseyo.",
+              "meaning_id": "Selamat menikmati.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d8_q2",
+          "npc": "station_staff",
+          "npc_ko": "뭐 찾으세요?",
+          "npc_hint": "Cari apa?",
+          "situationTip": "Kamu sudah di dalam stasiun dan kebelet ke toilet.",
+          "options": [
+            {
+              "ko": "화장실 어디예요?",
+              "roman": "hwajangsil eodiyeyo?",
+              "meaning_id": "Toilet di mana?",
+              "correct": true
+            },
+            {
+              "ko": "두 명이요.",
+              "roman": "du myeongiyo.",
+              "meaning_id": "Dua orang.",
+              "correct": false
+            },
+            {
+              "ko": "덜 달게 해 주세요.",
+              "roman": "deol dalge hae juseyo.",
+              "meaning_id": "Tolong dibuat kurang manis.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d8_q3",
+          "npc": "store_clerk",
+          "npc_ko": "편의점은 저쪽이에요.",
+          "npc_hint": "Minimarketnya di sebelah sana.",
+          "situationTip": "Orang itu sudah menunjukkan arah minimarket. Ucapkan terima kasih.",
+          "options": [
+            {
+              "ko": "감사합니다!",
+              "roman": "gamsahamnida!",
+              "meaning_id": "Terima kasih!",
+              "correct": true
+            },
+            {
+              "ko": "어서 오세요.",
+              "roman": "eoseo oseyo.",
+              "meaning_id": "Selamat datang.",
+              "correct": false
+            },
+            {
+              "ko": "봉투 필요하세요?",
+              "roman": "bongtu piryohaseyo?",
+              "meaning_id": "Perlu kantong belanja?",
+              "correct": false
+            }
+          ],
+          "sceneKey": "direction"
+        },
+        {
+          "id": "d8_q4",
+          "npc": "new_friend",
+          "npc_ko": "지금 어디예요?",
+          "npc_hint": "Sekarang kamu di mana?",
+          "situationTip": "Kamu sudah sampai di tempat janjian dan melihat temanmu dari jauh. Bilang kamu ada di sini.",
+          "options": [
+            {
+              "ko": "저 여기예요!",
+              "roman": "jeo yeogiyeyo!",
+              "meaning_id": "Aku di sini!",
+              "correct": true,
+              "intentIcon": "direction"
+            },
+            {
+              "ko": "화장실 있어요?",
+              "roman": "hwajangsil isseoyo?",
+              "meaning_id": "Ada toilet?",
+              "correct": false
+            },
+            {
+              "ko": "혼자예요.",
+              "roman": "honjayeyo.",
+              "meaning_id": "Saya sendirian.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "title": "Pola 가고 싶어요",
+      "npc": "new_friend",
+      "grammarFormula": "[Tempat] + 에 가고 싶어요 = Saya ingin pergi ke [Tempat]",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d9_c1",
+          "hangul": "명동에 가고 싶어요",
+          "roman": "myeongdong-e gago sipeoyo",
+          "meaning_id": "saya ingin pergi ke Myeongdong",
+          "contextCue": "🛍️",
+          "slots": [
+            {
+              "text": "명동에",
+              "slotType": "noun"
+            },
+            {
+              "text": "가고 싶어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "where"
+        },
+        {
+          "id": "d9_c2",
+          "hangul": "서울역에 가고 싶어요",
+          "roman": "seoullyeoge gago sipeoyo",
+          "meaning_id": "saya ingin pergi ke Stasiun Seoul",
+          "contextCue": "🚉",
+          "slots": [
+            {
+              "text": "서울역에",
+              "slotType": "noun"
+            },
+            {
+              "text": "가고 싶어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "station"
+        },
+        {
+          "id": "d9_c3",
+          "hangul": "한강에 가고 싶어요",
+          "roman": "hangange gago sipeoyo",
+          "meaning_id": "saya ingin pergi ke Sungai Han",
+          "contextCue": "🌉",
+          "slots": [
+            {
+              "text": "한강에",
+              "slotType": "noun"
+            },
+            {
+              "text": "가고 싶어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "where"
+        },
+        {
+          "id": "d9_c4",
+          "hangul": "어디 가고 싶어요?",
+          "roman": "eodi gago sipeoyo?",
+          "meaning_id": "mau pergi ke mana?",
+          "contextCue": "🗺️",
+          "slots": [
+            {
+              "text": "어디",
+              "slotType": "noun"
+            },
+            {
+              "text": "가고 싶어요?",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d9_c5",
+          "hangul": "같이 가요",
+          "roman": "gachi gayo",
+          "meaning_id": "ayo pergi bareng",
+          "contextCue": "🤝",
+          "slots": [
+            {
+              "text": "같이 가요",
+              "slotType": "fixed"
+            }
+          ],
+          "icon": "person2"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d9_q1",
+          "npc": "new_friend",
+          "npc_ko": "주말에 어디 가고 싶어요?",
+          "npc_hint": "Akhir pekan mau pergi ke mana?",
+          "situationTip": "Kamu ingin belanja dan jalan-jalan di Myeongdong.",
+          "options": [
+            {
+              "ko": "명동에 가고 싶어요.",
+              "roman": "myeongdong-e gago sipeoyo.",
+              "meaning_id": "Aku ingin pergi ke Myeongdong.",
+              "correct": true,
+              "intentIcon": "where"
+            },
+            {
+              "ko": "카드 돼요?",
+              "roman": "kadeu dwaeyo?",
+              "meaning_id": "Bisa pakai kartu?",
+              "correct": false
+            },
+            {
+              "ko": "잘 먹었습니다.",
+              "roman": "jal meogeosseumnida.",
+              "meaning_id": "Terima kasih atas makanannya.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d9_q2",
+          "npc": "station_staff",
+          "npc_ko": "도와드릴까요?",
+          "npc_hint": "Boleh saya bantu?",
+          "situationTip": "Kamu bingung membaca peta dan ingin pergi ke Stasiun Seoul.",
+          "options": [
+            {
+              "ko": "서울역에 가고 싶어요.",
+              "roman": "seoullyeoge gago sipeoyo.",
+              "meaning_id": "Saya ingin pergi ke Stasiun Seoul.",
+              "correct": true,
+              "intentIcon": "station"
+            },
+            {
+              "ko": "봉투 필요하세요?",
+              "roman": "bongtu piryohaseyo?",
+              "meaning_id": "Perlu kantong belanja?",
+              "correct": false
+            },
+            {
+              "ko": "맛있게 드세요.",
+              "roman": "masitge deuseyo.",
+              "meaning_id": "Selamat menikmati.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d9_q3",
+          "npc": "new_friend",
+          "npc_ko": "저도 한강 좋아해요!",
+          "npc_hint": "Aku juga suka Sungai Han!",
+          "situationTip": "Temanmu juga suka Sungai Han. Ajak dia pergi bareng.",
+          "options": [
+            {
+              "ko": "그럼 같이 가요!",
+              "roman": "geureom gachi gayo!",
+              "meaning_id": "Kalau begitu, ayo pergi bareng!",
+              "correct": true,
+              "intentIcon": "person2"
+            },
+            {
+              "ko": "아니요, 괜찮아요.",
+              "roman": "aniyo, gwaenchanayo.",
+              "meaning_id": "Tidak, tidak usah.",
+              "correct": false
+            },
+            {
+              "ko": "영수증 주세요.",
+              "roman": "yeongsujeung juseyo.",
+              "meaning_id": "Minta struk.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "star"
+        },
+        {
+          "id": "d9_q4",
+          "npc": "new_friend",
+          "npc_ko": "내일 어디 가고 싶어요?",
+          "npc_hint": "Besok mau pergi ke mana?",
+          "situationTip": "Besok kamu ingin piknik santai di Sungai Han.",
+          "options": [
+            {
+              "ko": "한강에 가고 싶어요.",
+              "roman": "hangange gago sipeoyo.",
+              "meaning_id": "Aku ingin pergi ke Sungai Han.",
+              "correct": true,
+              "intentIcon": "where"
+            },
+            {
+              "ko": "두 명이요.",
+              "roman": "du myeongiyo.",
+              "meaning_id": "Dua orang.",
+              "correct": false
+            },
+            {
+              "ko": "이거 얼마예요?",
+              "roman": "igeo eolmayeyo?",
+              "meaning_id": "Yang ini berapa?",
+              "correct": false
+            }
+          ],
+          "sceneKey": "where"
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "title": "Arah: 직진 · 오른쪽 · 왼쪽 · 출구",
+      "npc": "station_staff",
+      "grammarFormula": "[Arah] + (으)로 가세요 · [Angka Sino] + 번 출구",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d10_c1",
+          "hangul": "쭉 직진하세요",
+          "roman": "jjuk jikjinhaseyo",
+          "meaning_id": "jalan lurus terus",
+          "contextCue": "⬆️",
+          "slots": [
+            {
+              "text": "쭉 직진",
+              "slotType": "noun"
+            },
+            {
+              "text": "하세요",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d10_c2",
+          "hangul": "오른쪽으로 가세요",
+          "roman": "oreunjjogeuro gaseyo",
+          "meaning_id": "silakan belok/jalan ke kanan",
+          "contextCue": "➡️",
+          "slots": [
+            {
+              "text": "오른쪽으로",
+              "slotType": "noun"
+            },
+            {
+              "text": "가세요",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d10_c3",
+          "hangul": "왼쪽으로 가세요",
+          "roman": "oenjjogeuro gaseyo",
+          "meaning_id": "silakan belok/jalan ke kiri",
+          "contextCue": "⬅️",
+          "slots": [
+            {
+              "text": "왼쪽으로",
+              "slotType": "noun"
+            },
+            {
+              "text": "가세요",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d10_c4",
+          "hangul": "삼 번 출구",
+          "roman": "sam beon chulgu",
+          "meaning_id": "pintu keluar nomor 3",
+          "contextCue": "🚪",
+          "slots": [
+            {
+              "text": "삼 번",
+              "slotType": "noun"
+            },
+            {
+              "text": "출구",
+              "slotType": "fixed"
+            }
+          ]
+        },
+        {
+          "id": "d10_c5",
+          "hangul": "몇 번 출구예요?",
+          "roman": "myeot beon chulguyeyo?",
+          "meaning_id": "pintu keluar nomor berapa?",
+          "contextCue": "❓",
+          "slots": [
+            {
+              "text": "몇 번",
+              "slotType": "noun"
+            },
+            {
+              "text": "출구예요?",
+              "slotType": "pattern"
+            }
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d10_q1",
+          "npc": "station_staff",
+          "npc_ko": "어디 찾으세요?",
+          "npc_hint": "Cari tempat apa?",
+          "situationTip": "Hotelmu ada di dekat pintu keluar nomor 3.",
+          "options": [
+            {
+              "ko": "삼 번 출구 어디예요?",
+              "roman": "sam beon chulgu eodiyeyo?",
+              "meaning_id": "Pintu keluar nomor 3 di mana?",
+              "correct": true
+            },
+            {
+              "ko": "오천 원이에요.",
+              "roman": "ocheon wonieyo.",
+              "meaning_id": "Harganya 5.000 won.",
+              "correct": false
+            },
+            {
+              "ko": "같이 가요.",
+              "roman": "gachi gayo.",
+              "meaning_id": "Ayo pergi bareng.",
+              "correct": false,
+              "intentIcon": "person2"
+            }
+          ]
+        },
+        {
+          "id": "d10_q2",
+          "npc": "station_staff",
+          "npc_ko": "삼 번 출구는 오른쪽으로 가세요.",
+          "npc_hint": "Untuk pintu keluar 3, jalan ke kanan.",
+          "situationTip": "Kamu sudah paham arahnya. Ucapkan terima kasih.",
+          "options": [
+            {
+              "ko": "네, 감사합니다!",
+              "roman": "ne, gamsahamnida!",
+              "meaning_id": "Baik, terima kasih!",
+              "correct": true
+            },
+            {
+              "ko": "몇 분이세요?",
+              "roman": "myeot buniseyo?",
+              "meaning_id": "Berapa orang?",
+              "correct": false
+            },
+            {
+              "ko": "현금만 돼요.",
+              "roman": "hyeongeumman dwaeyo.",
+              "meaning_id": "Hanya bisa tunai.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "right"
+        },
+        {
+          "id": "d10_q3",
+          "npc": "new_friend",
+          "npc_ko": "명동역 몇 번 출구에서 만나요?",
+          "npc_hint": "Kita ketemu di pintu keluar nomor berapa di Stasiun Myeongdong?",
+          "situationTip": "Kamu sudah menunggu di pintu keluar nomor 6.",
+          "options": [
+            {
+              "ko": "육 번 출구예요.",
+              "roman": "yuk beon chulguyeyo.",
+              "meaning_id": "Di pintu keluar nomor 6.",
+              "correct": true
+            },
+            {
+              "ko": "쭉 직진하세요.",
+              "roman": "jjuk jikjinhaseyo.",
+              "meaning_id": "Jalan lurus terus.",
+              "correct": false
+            },
+            {
+              "ko": "아이스 아메리카노 주세요.",
+              "roman": "aiseu amerikano juseyo.",
+              "meaning_id": "Minta es americano.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "exit"
+        },
+        {
+          "id": "d10_q4",
+          "npc": "station_staff",
+          "npc_ko": "이 길로 쭉 가세요. 그리고 왼쪽이에요.",
+          "npc_hint": "Jalan lurus lewat jalan ini. Lalu di sebelah kiri.",
+          "situationTip": "Kamu ingin memastikan: lurus dulu, lalu ke kiri.",
+          "options": [
+            {
+              "ko": "쭉 가서 왼쪽이요? 감사합니다!",
+              "roman": "jjuk gaseo oenjjogiyo? gamsahamnida!",
+              "meaning_id": "Lurus lalu ke kiri? Terima kasih!",
+              "correct": true
+            },
+            {
+              "ko": "오른쪽으로 가세요.",
+              "roman": "oreunjjogeuro gaseyo.",
+              "meaning_id": "Silakan ke kanan.",
+              "correct": false
+            },
+            {
+              "ko": "어서 오세요.",
+              "roman": "eoseo oseyo.",
+              "meaning_id": "Selamat datang.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "straight"
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "title": "Angka Sino: Harga & Waktu",
+      "npc": "store_clerk",
+      "grammarFormula": "[Angka Sino] + 원 = harga · [Angka Sino] + 분 = menit",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d11_c1",
+          "hangul": "천 원",
+          "roman": "cheon won",
+          "meaning_id": "1.000 won",
+          "contextCue": "🪙",
+          "slots": [
+            {
+              "text": "천",
+              "slotType": "noun"
+            },
+            {
+              "text": "원",
+              "slotType": "fixed"
+            }
+          ]
+        },
+        {
+          "id": "d11_c2",
+          "hangul": "오천 원",
+          "roman": "ocheon won",
+          "meaning_id": "5.000 won",
+          "contextCue": "💵",
+          "slots": [
+            {
+              "text": "오천",
+              "slotType": "noun"
+            },
+            {
+              "text": "원",
+              "slotType": "fixed"
+            }
+          ],
+          "icon": "cash"
+        },
+        {
+          "id": "d11_c3",
+          "hangul": "만 원",
+          "roman": "man won",
+          "meaning_id": "10.000 won",
+          "contextCue": "💵",
+          "slots": [
+            {
+              "text": "만",
+              "slotType": "noun"
+            },
+            {
+              "text": "원",
+              "slotType": "fixed"
+            }
+          ],
+          "icon": "cash"
+        },
+        {
+          "id": "d11_c4",
+          "hangul": "십 분",
+          "roman": "sip bun",
+          "meaning_id": "10 menit",
+          "contextCue": "⏳",
+          "slots": [
+            {
+              "text": "십",
+              "slotType": "noun"
+            },
+            {
+              "text": "분",
+              "slotType": "fixed"
+            }
+          ],
+          "icon": "wait"
+        },
+        {
+          "id": "d11_c5",
+          "hangul": "얼마나 걸려요?",
+          "roman": "eolmana geollyeoyo?",
+          "meaning_id": "butuh berapa lama?",
+          "contextCue": "⌛",
+          "slots": [
+            {
+              "text": "얼마나",
+              "slotType": "noun"
+            },
+            {
+              "text": "걸려요?",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "wait"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d11_q1",
+          "npc": "store_clerk",
+          "npc_ko": "손님, 뭐 궁금하세요?",
+          "npc_hint": "Tamu, ada yang ingin ditanyakan?",
+          "situationTip": "Hujan turun. Kamu ingin tahu harga payung yang kamu pegang.",
+          "options": [
+            {
+              "ko": "이 우산 얼마예요?",
+              "roman": "i usan eolmayeyo?",
+              "meaning_id": "Payung ini berapa?",
+              "correct": true
+            },
+            {
+              "ko": "십 분 걸려요.",
+              "roman": "sip bun geollyeoyo.",
+              "meaning_id": "Butuh 10 menit.",
+              "correct": false,
+              "intentIcon": "wait"
+            },
+            {
+              "ko": "오른쪽으로 가세요.",
+              "roman": "oreunjjogeuro gaseyo.",
+              "meaning_id": "Silakan ke kanan.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d11_q2",
+          "npc": "store_clerk",
+          "npc_ko": "모두 만 원이에요.",
+          "npc_hint": "Semuanya 10.000 won.",
+          "situationTip": "Kamu membayar dengan selembar uang tunai 10.000 won.",
+          "options": [
+            {
+              "ko": "네, 여기 만 원이요.",
+              "roman": "ne, yeogi man woniyo.",
+              "meaning_id": "Ya, ini 10.000 won.",
+              "correct": true,
+              "intentIcon": "cash"
+            },
+            {
+              "ko": "오천 원 주세요.",
+              "roman": "ocheon won juseyo.",
+              "meaning_id": "Minta 5.000 won.",
+              "correct": false
+            },
+            {
+              "ko": "삼 번 출구예요.",
+              "roman": "sam beon chulguyeyo.",
+              "meaning_id": "Di pintu keluar nomor 3.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "price"
+        },
+        {
+          "id": "d11_q3",
+          "npc": "station_staff",
+          "npc_ko": "명동까지 십 분 걸려요.",
+          "npc_hint": "Sampai Myeongdong butuh 10 menit.",
+          "situationTip": "Sepuluh menit itu dekat! Tanggapi dengan lega lalu berterima kasih.",
+          "options": [
+            {
+              "ko": "아, 가깝네요. 감사합니다!",
+              "roman": "a, gakkamneyo. gamsahamnida!",
+              "meaning_id": "Oh, dekat ya. Terima kasih!",
+              "correct": true
+            },
+            {
+              "ko": "천 원이에요.",
+              "roman": "cheon wonieyo.",
+              "meaning_id": "Harganya 1.000 won.",
+              "correct": false
+            },
+            {
+              "ko": "두 명이요.",
+              "roman": "du myeongiyo.",
+              "meaning_id": "Dua orang.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "wait"
+        },
+        {
+          "id": "d11_q4",
+          "npc": "station_staff",
+          "npc_ko": "공항까지 버스로 가세요?",
+          "npc_hint": "Ke bandara naik bus?",
+          "situationTip": "Kamu ingin tahu berapa lama perjalanannya.",
+          "options": [
+            {
+              "ko": "네. 얼마나 걸려요?",
+              "roman": "ne. eolmana geollyeoyo?",
+              "meaning_id": "Iya. Butuh berapa lama?",
+              "correct": true,
+              "intentIcon": "wait"
+            },
+            {
+              "ko": "만 원 주세요.",
+              "roman": "man won juseyo.",
+              "meaning_id": "Minta 10.000 won.",
+              "correct": false
+            },
+            {
+              "ko": "잘 먹었습니다.",
+              "roman": "jal meogeosseumnida.",
+              "meaning_id": "Terima kasih atas makanannya.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "station"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "title": "Angka Native: Counter Pesanan",
+      "npc": "barista",
+      "grammarFormula": "[Benda] + [Angka Native] + 개 / 잔 / 명 + 주세요",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d12_c1",
+          "hangul": "한 개 주세요",
+          "roman": "han gae juseyo",
+          "meaning_id": "minta satu (buah)",
+          "contextCue": "☝️",
+          "slots": [
+            {
+              "text": "한 개",
+              "slotType": "noun"
+            },
+            {
+              "text": "주세요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "point"
+        },
+        {
+          "id": "d12_c2",
+          "hangul": "두 개 주세요",
+          "roman": "du gae juseyo",
+          "meaning_id": "minta dua (buah)",
+          "contextCue": "✌️",
+          "slots": [
+            {
+              "text": "두 개",
+              "slotType": "noun"
+            },
+            {
+              "text": "주세요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "point"
+        },
+        {
+          "id": "d12_c3",
+          "hangul": "세 개 주세요",
+          "roman": "se gae juseyo",
+          "meaning_id": "minta tiga (buah)",
+          "contextCue": "🤟",
+          "slots": [
+            {
+              "text": "세 개",
+              "slotType": "noun"
+            },
+            {
+              "text": "주세요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "point"
+        },
+        {
+          "id": "d12_c4",
+          "hangul": "커피 한 잔 주세요",
+          "roman": "keopi han jan juseyo",
+          "meaning_id": "minta satu gelas kopi",
+          "contextCue": "☕",
+          "slots": [
+            {
+              "text": "커피",
+              "slotType": "noun"
+            },
+            {
+              "text": "한 잔",
+              "slotType": "noun"
+            },
+            {
+              "text": "주세요",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d12_c5",
+          "hangul": "두 명이에요",
+          "roman": "du myeongieyo",
+          "meaning_id": "kami dua orang",
+          "contextCue": "👥",
+          "slots": [
+            {
+              "text": "두 명",
+              "slotType": "noun"
+            },
+            {
+              "text": "이에요",
+              "slotType": "pattern"
+            }
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d12_q1",
+          "npc": "barista",
+          "npc_ko": "주문하시겠어요?",
+          "npc_hint": "Mau pesan?",
+          "situationTip": "Kamu ingin memesan satu gelas latte hangat.",
+          "options": [
+            {
+              "ko": "따뜻한 라떼 한 잔 주세요.",
+              "roman": "ttatteutan latte han jan juseyo.",
+              "meaning_id": "Minta satu gelas latte hangat.",
+              "correct": true
+            },
+            {
+              "ko": "두 명이에요.",
+              "roman": "du myeongieyo.",
+              "meaning_id": "Kami dua orang.",
+              "correct": false
+            },
+            {
+              "ko": "삼 번 출구예요.",
+              "roman": "sam beon chulguyeyo.",
+              "meaning_id": "Di pintu keluar nomor 3.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "d12_q2",
+          "npc": "store_clerk",
+          "npc_ko": "몇 개 드릴까요?",
+          "npc_hint": "Mau berapa buah?",
+          "situationTip": "Kamu ingin membeli tiga buah roti.",
+          "options": [
+            {
+              "ko": "세 개 주세요.",
+              "roman": "se gae juseyo.",
+              "meaning_id": "Minta tiga buah.",
+              "correct": true,
+              "intentIcon": "point"
+            },
+            {
+              "ko": "세 명이에요.",
+              "roman": "se myeongieyo.",
+              "meaning_id": "Kami tiga orang.",
+              "correct": false
+            },
+            {
+              "ko": "십 분 걸려요.",
+              "roman": "sip bun geollyeoyo.",
+              "meaning_id": "Butuh 10 menit.",
+              "correct": false,
+              "intentIcon": "wait"
+            }
+          ],
+          "sceneKey": "point"
+        },
+        {
+          "id": "d12_q3",
+          "npc": "restaurant_owner",
+          "npc_ko": "몇 분이세요?",
+          "npc_hint": "Berapa orang?",
+          "situationTip": "Kamu datang bersama satu teman.",
+          "options": [
+            {
+              "ko": "두 명이에요.",
+              "roman": "du myeongieyo.",
+              "meaning_id": "Kami dua orang.",
+              "correct": true
+            },
+            {
+              "ko": "두 개 주세요.",
+              "roman": "du gae juseyo.",
+              "meaning_id": "Minta dua buah.",
+              "correct": false,
+              "intentIcon": "point"
+            },
+            {
+              "ko": "두 잔 주세요.",
+              "roman": "du jan juseyo.",
+              "meaning_id": "Minta dua gelas.",
+              "correct": false,
+              "intentIcon": "iced_coffee"
+            }
+          ]
+        },
+        {
+          "id": "d12_q4",
+          "npc": "barista",
+          "npc_ko": "아메리카노 두 잔 맞으세요?",
+          "npc_hint": "Dua gelas americano, benar?",
+          "situationTip": "Pesananmu memang dua gelas americano. Konfirmasi.",
+          "options": [
+            {
+              "ko": "네, 맞아요.",
+              "roman": "ne, majayo.",
+              "meaning_id": "Ya, benar.",
+              "correct": true
+            },
+            {
+              "ko": "아니요, 두 명이에요.",
+              "roman": "aniyo, du myeongieyo.",
+              "meaning_id": "Bukan, kami dua orang.",
+              "correct": false
+            },
+            {
+              "ko": "한 개 더 주세요.",
+              "roman": "han gae deo juseyo.",
+              "meaning_id": "Minta satu lagi.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "title": "Naik Taksi & Bus",
+      "npc": "station_staff",
+      "grammarFormula": "[Tempat] + (으)로 가 주세요 · 여기 세워 주세요 · 내릴게요",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d13_c1",
+          "hangul": "서울역으로 가 주세요",
+          "roman": "seoullyeogeuro ga juseyo",
+          "meaning_id": "tolong antar ke Stasiun Seoul",
+          "contextCue": "🚕",
+          "slots": [
+            {
+              "text": "서울역으로",
+              "slotType": "noun"
+            },
+            {
+              "text": "가 주세요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "station"
+        },
+        {
+          "id": "d13_c2",
+          "hangul": "여기 세워 주세요",
+          "roman": "yeogi sewo juseyo",
+          "meaning_id": "tolong berhenti di sini",
+          "contextCue": "✋",
+          "slots": [
+            {
+              "text": "여기",
+              "slotType": "noun"
+            },
+            {
+              "text": "세워 주세요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "wait"
+        },
+        {
+          "id": "d13_c3",
+          "hangul": "내릴게요",
+          "roman": "naerilgeyo",
+          "meaning_id": "saya mau turun",
+          "contextCue": "🚪",
+          "slots": [
+            {
+              "text": "내릴게요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "exit"
+        },
+        {
+          "id": "d13_c4",
+          "hangul": "교통카드 충전해 주세요",
+          "roman": "gyotongkadeu chungjeonhae juseyo",
+          "meaning_id": "tolong isi ulang kartu transportasi",
+          "contextCue": "💳",
+          "slots": [
+            {
+              "text": "교통카드",
+              "slotType": "noun"
+            },
+            {
+              "text": "충전해 주세요",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d13_c5",
+          "hangul": "이 버스 명동 가요?",
+          "roman": "i beoseu myeongdong gayo?",
+          "meaning_id": "bus ini ke Myeongdong?",
+          "contextCue": "🚌",
+          "slots": [
+            {
+              "text": "이 버스",
+              "slotType": "noun"
+            },
+            {
+              "text": "명동",
+              "slotType": "noun"
+            },
+            {
+              "text": "가요?",
+              "slotType": "pattern"
+            }
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d13_q1",
+          "npc": "station_staff",
+          "npc_ko": "어디로 가세요?",
+          "npc_hint": "Mau ke mana?",
+          "situationTip": "Kamu naik taksi dan ingin diantar ke Stasiun Seoul.",
+          "options": [
+            {
+              "ko": "서울역으로 가 주세요.",
+              "roman": "seoullyeogeuro ga juseyo.",
+              "meaning_id": "Tolong antar ke Stasiun Seoul.",
+              "correct": true,
+              "intentIcon": "station"
+            },
+            {
+              "ko": "여기 세워 주세요.",
+              "roman": "yeogi sewo juseyo.",
+              "meaning_id": "Tolong berhenti di sini.",
+              "correct": false,
+              "intentIcon": "wait"
+            },
+            {
+              "ko": "세 개 주세요.",
+              "roman": "se gae juseyo.",
+              "meaning_id": "Minta tiga buah.",
+              "correct": false,
+              "intentIcon": "point"
+            }
+          ],
+          "sceneKey": "where"
+        },
+        {
+          "id": "d13_q2",
+          "npc": "station_staff",
+          "npc_ko": "거의 다 왔어요. 어디서 세워 드릴까요?",
+          "npc_hint": "Hampir sampai. Mau diturunkan di mana?",
+          "situationTip": "Tujuanmu persis di depan. Minta sopir berhenti di sini.",
+          "options": [
+            {
+              "ko": "여기 세워 주세요.",
+              "roman": "yeogi sewo juseyo.",
+              "meaning_id": "Tolong berhenti di sini.",
+              "correct": true,
+              "intentIcon": "wait"
+            },
+            {
+              "ko": "서울역으로 가 주세요.",
+              "roman": "seoullyeogeuro ga juseyo.",
+              "meaning_id": "Tolong antar ke Stasiun Seoul.",
+              "correct": false,
+              "intentIcon": "station"
+            },
+            {
+              "ko": "포장해 주세요.",
+              "roman": "pojanghae juseyo.",
+              "meaning_id": "Tolong dibungkus.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "wait"
+        },
+        {
+          "id": "d13_q3",
+          "npc": "store_clerk",
+          "npc_ko": "뭐 도와드릴까요?",
+          "npc_hint": "Ada yang bisa dibantu?",
+          "situationTip": "Saldo kartu transportasimu habis. Minta diisi 10.000 won.",
+          "options": [
+            {
+              "ko": "교통카드 만 원 충전해 주세요.",
+              "roman": "gyotongkadeu man won chungjeonhae juseyo.",
+              "meaning_id": "Tolong isi kartu transportasi 10.000 won.",
+              "correct": true
+            },
+            {
+              "ko": "영수증 있어요?",
+              "roman": "yeongsujeung isseoyo?",
+              "meaning_id": "Ada struk?",
+              "correct": false
+            },
+            {
+              "ko": "두 명이에요.",
+              "roman": "du myeongieyo.",
+              "meaning_id": "Kami dua orang.",
+              "correct": false
+            }
+          ],
+          "sceneKey": "help"
+        },
+        {
+          "id": "d13_q4",
+          "npc": "new_friend",
+          "npc_ko": "와, 버스에 사람이 너무 많아요!",
+          "npc_hint": "Wah, busnya ramai sekali!",
+          "situationTip": "Pintu bus terbuka di halte tujuanmu, tapi orang-orang menghalangi jalan. Minta permisi karena mau turun.",
+          "options": [
+            {
+              "ko": "잠시만요, 내릴게요!",
+              "roman": "jamsimanyo, naerilgeyo!",
+              "meaning_id": "Permisi, saya mau turun!",
+              "correct": true,
+              "intentIcon": "exit"
+            },
+            {
+              "ko": "같이 가요!",
+              "roman": "gachi gayo!",
+              "meaning_id": "Ayo pergi bareng!",
+              "correct": false,
+              "intentIcon": "person2"
+            },
+            {
+              "ko": "어서 오세요!",
+              "roman": "eoseo oseyo!",
+              "meaning_id": "Selamat datang!",
+              "correct": false
+            }
+          ],
+          "sceneKey": "person3"
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "title": "Boss Recap Minggu 2: Transit Seoul",
+      "npc": "station_staff",
+      "grammarFormula": "Gabungkan: [Tempat] + 에 가고 싶어요 · [Angka] + 번 출구 · [Benda] + [Native] + 잔 + 주세요",
+      "politeness": "해요체 / Sopan",
+      "chunks": [
+        {
+          "id": "d10_c4",
+          "hangul": "삼 번 출구",
+          "roman": "sam beon chulgu",
+          "meaning_id": "pintu keluar nomor 3",
+          "contextCue": "🚪",
+          "slots": [
+            {
+              "text": "삼 번",
+              "slotType": "noun"
+            },
+            {
+              "text": "출구",
+              "slotType": "fixed"
+            }
+          ]
+        },
+        {
+          "id": "d11_c3",
+          "hangul": "만 원",
+          "roman": "man won",
+          "meaning_id": "10.000 won",
+          "contextCue": "💵",
+          "slots": [
+            {
+              "text": "만",
+              "slotType": "noun"
+            },
+            {
+              "text": "원",
+              "slotType": "fixed"
+            }
+          ],
+          "icon": "cash"
+        },
+        {
+          "id": "d12_c4",
+          "hangul": "커피 한 잔 주세요",
+          "roman": "keopi han jan juseyo",
+          "meaning_id": "minta satu gelas kopi",
+          "contextCue": "☕",
+          "slots": [
+            {
+              "text": "커피",
+              "slotType": "noun"
+            },
+            {
+              "text": "한 잔",
+              "slotType": "noun"
+            },
+            {
+              "text": "주세요",
+              "slotType": "pattern"
+            }
+          ]
+        },
+        {
+          "id": "d13_c2",
+          "hangul": "여기 세워 주세요",
+          "roman": "yeogi sewo juseyo",
+          "meaning_id": "tolong berhenti di sini",
+          "contextCue": "✋",
+          "slots": [
+            {
+              "text": "여기",
+              "slotType": "noun"
+            },
+            {
+              "text": "세워 주세요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "wait"
+        },
+        {
+          "id": "d14_c1",
+          "hangul": "길을 잃었어요",
+          "roman": "gireul ireosseoyo",
+          "meaning_id": "saya tersesat",
+          "contextCue": "🧭",
+          "slots": [
+            {
+              "text": "길을",
+              "slotType": "noun"
+            },
+            {
+              "text": "잃었어요",
+              "slotType": "pattern"
+            }
+          ],
+          "icon": "where"
+        }
+      ],
+      "dialogues": [
+        {
+          "id": "d14_q1",
+          "npc": "station_staff",
+          "npc_ko": "괜찮으세요? 도와드릴까요?",
+          "npc_hint": "Anda baik-baik saja? Boleh saya bantu?",
+          "situationTip": "Kamu tersesat di stasiun yang besar dan bingung.",
+          "options": [
+            {
+              "ko": "길을 잃었어요. 명동에 가고 싶어요.",
+              "roman": "gireul ireosseoyo. myeongdong-e gago sipeoyo.",
+              "meaning_id": "Saya tersesat. Saya ingin ke Myeongdong.",
+              "correct": true,
+              "intentIcon": "where"
+            },
+            {
+              "ko": "세 개 주세요.",
+              "roman": "se gae juseyo.",
+              "meaning_id": "Minta tiga buah.",
+              "correct": false,
+              "intentIcon": "point"
+            },
+            {
+              "ko": "내릴게요.",
+              "roman": "naerilgeyo.",
+              "meaning_id": "Saya mau turun.",
+              "correct": false,
+              "intentIcon": "exit"
+            }
+          ],
+          "sceneKey": "where"
+        },
+        {
+          "id": "d14_q2",
+          "npc": "station_staff",
+          "npc_ko": "명동은 사 번 출구로 나가세요.",
+          "npc_hint": "Untuk Myeongdong, keluar lewat pintu keluar nomor 4.",
+          "situationTip": "Pastikan lagi nomornya, lalu berterima kasih.",
+          "options": [
+            {
+              "ko": "사 번 출구요? 감사합니다!",
+              "roman": "sa beon chulguyo? gamsahamnida!",
+              "meaning_id": "Pintu keluar 4? Terima kasih!",
+              "correct": true
+            },
+            {
+              "ko": "만 원이에요.",
+              "roman": "man wonieyo.",
+              "meaning_id": "Harganya 10.000 won.",
+              "correct": false
+            },
+            {
+              "ko": "여기 세워 주세요.",
+              "roman": "yeogi sewo juseyo.",
+              "meaning_id": "Tolong berhenti di sini.",
+              "correct": false,
+              "intentIcon": "wait"
+            }
+          ],
+          "sceneKey": "exit"
+        },
+        {
+          "id": "d14_q3",
+          "npc": "barista",
+          "npc_ko": "어서 오세요. 주문하시겠어요?",
+          "npc_hint": "Selamat datang. Mau pesan?",
+          "situationTip": "Kamu dan temanmu masing-masing ingin satu es americano.",
+          "options": [
+            {
+              "ko": "아이스 아메리카노 두 잔 주세요.",
+              "roman": "aiseu amerikano du jan juseyo.",
+              "meaning_id": "Minta dua gelas es americano.",
+              "correct": true
+            },
+            {
+              "ko": "두 명이에요.",
+              "roman": "du myeongieyo.",
+              "meaning_id": "Kami dua orang.",
+              "correct": false
+            },
+            {
+              "ko": "길을 잃었어요.",
+              "roman": "gireul ireosseoyo.",
+              "meaning_id": "Saya tersesat.",
+              "correct": false,
+              "intentIcon": "where"
+            }
+          ]
+        },
+        {
+          "id": "d14_q4",
+          "npc": "barista",
+          "npc_ko": "모두 만 이천 원이에요.",
+          "npc_hint": "Semuanya 12.000 won.",
+          "situationTip": "Kamu ingin membayar dengan kartu.",
+          "options": [
+            {
+              "ko": "카드 돼요?",
+              "roman": "kadeu dwaeyo?",
+              "meaning_id": "Bisa pakai kartu?",
+              "correct": true
+            },
+            {
+              "ko": "얼마나 걸려요?",
+              "roman": "eolmana geollyeoyo?",
+              "meaning_id": "Butuh berapa lama?",
+              "correct": false,
+              "intentIcon": "wait"
+            },
+            {
+              "ko": "몇 번 출구예요?",
+              "roman": "myeot beon chulguyeyo?",
+              "meaning_id": "Pintu keluar nomor berapa?",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

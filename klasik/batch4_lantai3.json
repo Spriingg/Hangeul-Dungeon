@@ -1,0 +1,105 @@
+{
+  "name": "Waktu 3: Frekuensi (lampau & rencana)",
+  "words": [
+    {
+      "id": "cl_t3_1",
+      "hangul": "매일",
+      "roman": "maeil",
+      "meaning_id": "setiap hari",
+      "symbol": "🔁",
+      "example_ko": "매일 아침"
+    },
+    {
+      "id": "cl_t3_2",
+      "hangul": "자주",
+      "roman": "jaju",
+      "meaning_id": "sering",
+      "symbol": "📈",
+      "example_ko": "자주 가요"
+    },
+    {
+      "id": "cl_t3_3",
+      "hangul": "가끔",
+      "roman": "gakkeum",
+      "meaning_id": "kadang-kadang",
+      "symbol": "🎲",
+      "example_ko": "가끔 봐요"
+    },
+    {
+      "id": "cl_t3_4",
+      "hangul": "항상",
+      "roman": "hangsang",
+      "meaning_id": "selalu",
+      "symbol": "♾️",
+      "example_ko": "항상 고마워요"
+    },
+    {
+      "id": "cl_t3_5",
+      "hangul": "보통",
+      "roman": "botong",
+      "meaning_id": "biasanya",
+      "symbol": "🙂",
+      "example_ko": "보통 일곱 시"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_t3_b1",
+      "hangul": "매일 한국어를 공부했어요",
+      "roman": "maeil hangugeoreul gongbuhaesseoyo",
+      "meaning_id": "Dulu saya belajar bahasa Korea setiap hari.",
+      "words": [
+        "매일",
+        "한국어를",
+        "공부했어요"
+      ]
+    },
+    {
+      "id": "cl_t3_b2",
+      "hangul": "자주 커피를 마셨어요",
+      "roman": "jaju keopireul masyeosseoyo",
+      "meaning_id": "Dulu saya sering minum kopi.",
+      "words": [
+        "자주",
+        "커피를",
+        "마셨어요"
+      ]
+    },
+    {
+      "id": "cl_t3_b3",
+      "hangul": "가끔 친구를 만날 거예요",
+      "roman": "gakkeum chingureul mannal geoyeyo",
+      "meaning_id": "Saya akan sesekali bertemu teman.",
+      "words": [
+        "가끔",
+        "친구를",
+        "만날",
+        "거예요"
+      ]
+    },
+    {
+      "id": "cl_t3_b4",
+      "hangul": "항상 일찍 일어날 거예요",
+      "roman": "hangsang iljjik ireonal geoyeyo",
+      "meaning_id": "Saya akan selalu bangun pagi.",
+      "words": [
+        "항상",
+        "일찍",
+        "일어날",
+        "거예요"
+      ]
+    },
+    {
+      "id": "cl_t3_b5",
+      "hangul": "보통 집에서 밥을 먹어요",
+      "roman": "botong jibeseo babeul meogeoyo",
+      "meaning_id": "Biasanya saya makan di rumah (kebiasaan sekarang).",
+      "words": [
+        "보통",
+        "집에서",
+        "밥을",
+        "먹어요"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "name": "Tempat 2: Ruangan (에 / 에서)",
+  "words": [
+    {
+      "id": "cl_p2_1",
+      "hangul": "방",
+      "roman": "bang",
+      "meaning_id": "kamar",
+      "symbol": "🛏️",
+      "example_ko": "방이 커요"
+    },
+    {
+      "id": "cl_p2_2",
+      "hangul": "부엌",
+      "roman": "bueok",
+      "meaning_id": "dapur",
+      "symbol": "🍳",
+      "example_ko": "부엌이 작아요"
+    },
+    {
+      "id": "cl_p2_3",
+      "hangul": "화장실",
+      "roman": "hwajangsil",
+      "meaning_id": "toilet / kamar mandi",
+      "symbol": "🚻",
+      "example_ko": "화장실이 어디예요?"
+    },
+    {
+      "id": "cl_p2_4",
+      "hangul": "거실",
+      "roman": "geosil",
+      "meaning_id": "ruang keluarga",
+      "symbol": "🛋️",
+      "example_ko": "거실이 넓어요"
+    },
+    {
+      "id": "cl_p2_5",
+      "hangul": "교실",
+      "roman": "gyosil",
+      "meaning_id": "ruang kelas",
+      "symbol": "📚",
+      "example_ko": "교실이 조용해요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_p2_b1",
+      "hangul": "고양이가 방에 있어요",
+      "roman": "goyangiga bange isseoyo",
+      "meaning_id": "Kucingnya ada di kamar.",
+      "words": [
+        "고양이가",
+        "방에",
+        "있어요"
+      ]
+    },
+    {
+      "id": "cl_p2_b2",
+      "hangul": "부엌에서 요리해요",
+      "roman": "bueokeseo yorihaeyo",
+      "meaning_id": "Saya memasak di dapur.",
+      "words": [
+        "부엌에서",
+        "요리해요"
+      ]
+    },
+    {
+      "id": "cl_p2_b3",
+      "hangul": "화장실에 가요",
+      "roman": "hwajangsire gayo",
+      "meaning_id": "Saya pergi ke toilet.",
+      "words": [
+        "화장실에",
+        "가요"
+      ]
+    },
+    {
+      "id": "cl_p2_b4",
+      "hangul": "거실에서 쉬어요",
+      "roman": "geosireseo swieoyo",
+      "meaning_id": "Saya istirahat di ruang keluarga.",
+      "words": [
+        "거실에서",
+        "쉬어요"
+      ]
+    },
+    {
+      "id": "cl_p2_b5",
+      "hangul": "교실에서 책을 읽어요",
+      "roman": "gyosireseo chaegeul ilgeoyo",
+      "meaning_id": "Saya membaca buku di kelas.",
+      "words": [
+        "교실에서",
+        "책을",
+        "읽어요"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "name": "Kata Sifat 1: Perasaan & Kondisi",
+  "words": [
+    {
+      "id": "cl_a1_1",
+      "hangul": "좋아요",
+      "roman": "joayo",
+      "meaning_id": "bagus / senang (좋다)",
+      "symbol": "😄",
+      "example_ko": "정말 좋아요"
+    },
+    {
+      "id": "cl_a1_2",
+      "hangul": "피곤해요",
+      "roman": "pigonhaeyo",
+      "meaning_id": "capek (피곤하다)",
+      "symbol": "😫",
+      "example_ko": "너무 피곤해요"
+    },
+    {
+      "id": "cl_a1_3",
+      "hangul": "아파요",
+      "roman": "apayo",
+      "meaning_id": "sakit (아프다)",
+      "symbol": "🤒",
+      "example_ko": "배가 아파요"
+    },
+    {
+      "id": "cl_a1_4",
+      "hangul": "바빠요",
+      "roman": "bappayo",
+      "meaning_id": "sibuk (바쁘다)",
+      "symbol": "⏳",
+      "example_ko": "요즘 바빠요"
+    },
+    {
+      "id": "cl_a1_5",
+      "hangul": "배고파요",
+      "roman": "baegopayo",
+      "meaning_id": "lapar (배고프다)",
+      "symbol": "🍽️",
+      "example_ko": "너무 배고파요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_a1_b1",
+      "hangul": "기분이 좋아요",
+      "roman": "gibuni joayo",
+      "meaning_id": "Perasaan saya senang.",
+      "words": [
+        "기분이",
+        "좋아요"
+      ]
+    },
+    {
+      "id": "cl_a1_b2",
+      "hangul": "오늘 안 피곤해요",
+      "roman": "oneul an pigonhaeyo",
+      "meaning_id": "Hari ini saya tidak capek.",
+      "words": [
+        "오늘",
+        "안",
+        "피곤해요"
+      ]
+    },
+    {
+      "id": "cl_a1_b3",
+      "hangul": "머리가 아파요",
+      "roman": "meoriga apayo",
+      "meaning_id": "Kepala saya sakit.",
+      "words": [
+        "머리가",
+        "아파요"
+      ]
+    },
+    {
+      "id": "cl_a1_b4",
+      "hangul": "지금 안 바빠요",
+      "roman": "jigeum an bappayo",
+      "meaning_id": "Sekarang saya tidak sibuk.",
+      "words": [
+        "지금",
+        "안",
+        "바빠요"
+      ]
+    },
+    {
+      "id": "cl_a1_b5",
+      "hangul": "고양이가 배고파요",
+      "roman": "goyangiga baegopayo",
+      "meaning_id": "Kucingnya lapar.",
+      "words": [
+        "고양이가",
+        "배고파요"
+      ]
+    }
+  ]
+}

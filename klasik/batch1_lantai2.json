@@ -1,0 +1,98 @@
+{
+  "name": "Kata Kerja 2: Rumah & Istirahat",
+  "words": [
+    {
+      "id": "cl_v2_1",
+      "hangul": "자요",
+      "roman": "jayo",
+      "meaning_id": "tidur (자다)",
+      "symbol": "😴",
+      "example_ko": "일찍 자요"
+    },
+    {
+      "id": "cl_v2_2",
+      "hangul": "쉬어요",
+      "roman": "swieoyo",
+      "meaning_id": "istirahat (쉬다)",
+      "symbol": "🛋️",
+      "example_ko": "집에서 쉬어요"
+    },
+    {
+      "id": "cl_v2_3",
+      "hangul": "씻어요",
+      "roman": "ssiseoyo",
+      "meaning_id": "mencuci / mandi (씻다)",
+      "symbol": "🚿",
+      "example_ko": "손을 씻어요"
+    },
+    {
+      "id": "cl_v2_4",
+      "hangul": "요리해요",
+      "roman": "yorihaeyo",
+      "meaning_id": "memasak (요리하다)",
+      "symbol": "🍳",
+      "example_ko": "저녁을 요리해요"
+    },
+    {
+      "id": "cl_v2_5",
+      "hangul": "일어나요",
+      "roman": "ireonayo",
+      "meaning_id": "bangun (일어나다)",
+      "symbol": "⏰",
+      "example_ko": "일곱 시에 일어나요"
+    }
+  ],
+  "bossSentences": [
+    {
+      "id": "cl_v2_b1",
+      "hangul": "강아지가 자요",
+      "roman": "gangajiga jayo",
+      "meaning_id": "Anak anjing tidur.",
+      "words": [
+        "강아지가",
+        "자요"
+      ],
+      "sceneKey": "dog_sleep"
+    },
+    {
+      "id": "cl_v2_b2",
+      "hangul": "소파에서 쉬어요",
+      "roman": "sopaeseo swieoyo",
+      "meaning_id": "Saya istirahat di sofa.",
+      "words": [
+        "소파에서",
+        "쉬어요"
+      ]
+    },
+    {
+      "id": "cl_v2_b3",
+      "hangul": "손을 씻어요",
+      "roman": "soneul ssiseoyo",
+      "meaning_id": "Saya mencuci tangan.",
+      "words": [
+        "손을",
+        "씻어요"
+      ]
+    },
+    {
+      "id": "cl_v2_b4",
+      "hangul": "엄마가 요리해요",
+      "roman": "eommaga yorihaeyo",
+      "meaning_id": "Ibu memasak.",
+      "words": [
+        "엄마가",
+        "요리해요"
+      ]
+    },
+    {
+      "id": "cl_v2_b5",
+      "hangul": "아침에 일어나요",
+      "roman": "achime ireonayo",
+      "meaning_id": "Saya bangun pagi.",
+      "words": [
+        "아침에",
+        "일어나요"
+      ]
+    }
+  ]
+}
